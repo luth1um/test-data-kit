@@ -1,3 +1,5 @@
+use crate::util::random_util::push_random_chars;
+
 pub fn iban_checksum(iso_code: &str, bban: &str) -> Result<String, String> {
     // TODO: write tests
     if iso_code.len() != 2 || !iso_code.is_ascii() {
@@ -35,6 +37,22 @@ pub fn iban_checksum(iso_code: &str, bban: &str) -> Result<String, String> {
     let checksum = 98 - remainder;
 
     Ok(format!("{:02}", checksum))
+}
+
+pub fn random_simple_iban(
+    iso_code: &str,
+    bank_code_chars: &[&str],
+    bank_code_len: usize,
+    account_number_chars: &[&str],
+    account_number_len: usize,
+) -> Result<String, String> {
+    // TODO: write tests
+    let mut bban = String::new();
+    push_random_chars(&mut bban, bank_code_chars, bank_code_len)?;
+    push_random_chars(&mut bban, account_number_chars, account_number_len)?;
+
+    let checksum = iban_checksum(iso_code, &bban)?;
+    Ok(format!("{}{}{}", iso_code, checksum, bban))
 }
 
 #[cfg(test)]

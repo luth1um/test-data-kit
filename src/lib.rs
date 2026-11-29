@@ -3,7 +3,7 @@ mod util;
 
 pub use iban::iban_gen::IbanCountry;
 
-use crate::iban::iban_gen::generate_random_iban;
+use crate::iban::iban_gen::{generate_random_iban, generate_random_iban_multiple};
 use wasm_bindgen::prelude::wasm_bindgen;
 
 /// Generates a random IBAN satisfying checksum constraints for the specified country.
@@ -17,10 +17,18 @@ use wasm_bindgen::prelude::wasm_bindgen;
 /// console.log(iban); // e.g., 'DE41576764994824777093'
 #[wasm_bindgen(js_name = randomIban)]
 pub fn random_iban(country: IbanCountry) -> String {
-    match generate_random_iban(country) {
+    // TODO: add integration test for Rust lib
+    match generate_random_iban(&country) {
         Ok(iban) => iban,
         Err(msg) => wasm_bindgen::throw_str(&msg),
     }
 }
 
-// TODO: add wasm function to generate multiple IBANs at once
+#[wasm_bindgen(js_name = randomIbanMultiple)]
+pub fn random_iban_multiple(country: IbanCountry, amount: i32) -> Vec<String> {
+    // TODO: add integration test for Rust lib
+    match generate_random_iban_multiple(&country, amount) {
+        Ok(iban) => iban,
+        Err(msg) => wasm_bindgen::throw_str(&msg),
+    }
+}
