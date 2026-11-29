@@ -11,7 +11,7 @@ const SUPPORTED_IBAN_COUNTRIES = Object.values(IBAN_COUNTRY).filter(
 describe("The IBAN generator", () => {
   it("should have a country enum with the expected number of countries", () => {
     // when / then
-    expect(SUPPORTED_IBAN_COUNTRIES).toHaveLength(3);
+    expect(SUPPORTED_IBAN_COUNTRIES).toHaveLength(9);
   });
 
   for (const country of SUPPORTED_IBAN_COUNTRIES) {
