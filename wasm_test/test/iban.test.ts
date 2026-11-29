@@ -23,17 +23,39 @@ describe("The IBAN generator", () => {
       expect(result.length).toBeGreaterThanOrEqual(IBAN_MIN_LENGTH);
       expect(result.length).toBeLessThanOrEqual(IBAN_MAX_LENTH);
     });
-
-    it(`should generate an IBAN array when the selected country is ${IBAN_COUNTRY[country]}`, () => {
+    it(`should generate random values when the selected country is ${IBAN_COUNTRY[country]}`, () => {
       // when
-      const result = randomIbanMultiple(country, 2);
+      const result1 = randomIban(country);
+      const result2 = randomIban(country);
 
       // then
-      expect(result.length).toBeGreaterThan(0);
+      expect(result1).not.toEqual(result2);
+    });
+
+    it(`should generate an IBAN array when the selected country is ${IBAN_COUNTRY[country]}`, () => {
+      // given
+      const amount = 5;
+
+      // when
+      const result = randomIbanMultiple(country, amount);
+
+      // then
+      expect(result.length).toEqual(amount);
       result.forEach((iban) => {
         expect(iban.length).toBeGreaterThanOrEqual(IBAN_MIN_LENGTH);
         expect(iban.length).toBeLessThanOrEqual(IBAN_MAX_LENTH);
       });
+    });
+
+    it(`should generate an IBAN array with random results when the selected country is ${IBAN_COUNTRY[country]}`, () => {
+      // given
+      const amount = 2;
+
+      // when
+      const result = randomIbanMultiple(country, amount);
+
+      // then
+      expect(result[0]).not.toEqual(result[1]);
     });
   }
 });
