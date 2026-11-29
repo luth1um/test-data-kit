@@ -20,7 +20,7 @@ env:
   CARGO_BUILD_WARNINGS: "deny"
 
 jobs:
-  # Check linting, formatting, and TypeScript typing
+  # Check linting and formatting
   static-analysis:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release' || github.event_name == 'pull_request'
@@ -60,12 +60,11 @@ jobs:
           cache: "npm"
           cache-dependency-path: "${{ env.WASM_TEST_FOLDER }}/package-lock.json"
 
-      - name: Check formatting and typing of the wasm test code
+      - name: Check formatting of the wasm test code
         run: |
           cd "${{ env.WASM_TEST_FOLDER }}"
           npm ci
           npm run format:check
-          npm run typecheck
 
   # Run tests
   test:
@@ -155,10 +154,11 @@ jobs:
           echo "Contents of ${{ env.WASM_BUILD_ARTIFACT_FOLDER }}:"
           ls -R "${{ env.WASM_BUILD_ARTIFACT_FOLDER }}"
 
-      - name: Run test for generated wasm files
+      - name: Run typechecks and tests for generated wasm files
         run: |
           cd "${{ env.WASM_TEST_FOLDER }}"
           npm ci
+          npm run typecheck
           npm test
 
   # Deploy to npmjs.com
