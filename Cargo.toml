@@ -1,6 +1,6 @@
 [package]
 name = "test-data-kit"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["luth1um"]
 description = "A generator for test data requiring checksums and specific formats."
 license = "MIT OR Apache-2.0"
