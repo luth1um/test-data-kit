@@ -1,4 +1,7 @@
-pub fn generate_multiple(gen_fn: &fn() -> Result<String, String>, amount: i32) -> Result<Vec<String>, String> {
+pub fn generate_multiple(
+    gen_fn: &fn() -> Result<String, String>,
+    amount: i32,
+) -> Result<Vec<String>, String> {
     // TODO: write tests
     if amount < 1 {
         return Err("Amount must be greater than 0".to_owned());
