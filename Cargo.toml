@@ -20,5 +20,5 @@ wasm-bindgen = "0.2.130"
 getrandom = { version = "0.4.3", features = ["wasm_js"] }
 
 [dev-dependencies]
-strum = "0.28"
-strum_macros = "0.28"
+strum = "0.28.0"
+strum_macros = "0.28.0"
