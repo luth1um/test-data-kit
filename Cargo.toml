@@ -10,9 +10,6 @@ edition = "2024"
 [lib]
 crate-type = ["cdylib"]
 
-[registry]
-global-min-publish-age = "7 days"
-
 [profile.release]
 opt-level = 3
 lto = true
