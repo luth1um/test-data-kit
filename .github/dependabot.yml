@@ -7,7 +7,7 @@ updates:
         patterns:
           - "strum*"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     cooldown:
       default-days: 7
       semver-major-days: 28
