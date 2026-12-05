@@ -33,6 +33,10 @@ jobs:
         with:
           components: rustfmt, clippy
 
+      - name: Get Rust version
+        id: rust-version
+        run: echo "version=$(rustc --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
       - name: Cache Cargo registry
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         with:
@@ -42,7 +46,7 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-cargo-dev-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ steps.rust-version.outputs.version}}-dev-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Check formatting
         run: cargo fmt -- --check
@@ -76,6 +80,10 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable # "stable" sets up the latest stable Rust version
 
+      - name: Get Rust version
+        id: rust-version
+        run: echo "version=$(rustc --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
       - name: Cache Cargo registry
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         with:
@@ -85,7 +93,7 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-cargo-dev-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ steps.rust-version.outputs.version}}-dev-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Run unit tests
         run: cargo test
@@ -100,6 +108,10 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable # "stable" sets up the latest stable Rust version
 
+      - name: Get Rust version
+        id: rust-version
+        run: echo "version=$(rustc --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
       - name: Cache Cargo files
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         with:
@@ -109,7 +121,7 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-cargo-release-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ steps.rust-version.outputs.version}}-release-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Install wasm-pack
         run: cargo install wasm-pack || true # ignore error if wasm-pack already exists
