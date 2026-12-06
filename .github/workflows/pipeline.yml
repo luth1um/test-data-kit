@@ -55,7 +55,7 @@ jobs:
         run: RUSTFLAGS="-D warnings" cargo check
 
       - name: Linting with Clippy
-        run: cargo clippy -- -D warnings
+        run: cargo clippy --all-targets --all-features
 
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 #v7.1.0

@@ -380,7 +380,7 @@ mod tests {
         }
     }
 
-    fn assert_iban_country_code(country: &IbanCountry, iban: &str) -> () {
+    fn assert_iban_country_code(country: &IbanCountry, iban: &str) {
         // given
         let expected_country_codes = HashMap::from([
             (IbanCountry::ANDORRA, "AD"),
@@ -393,7 +393,7 @@ mod tests {
             (IbanCountry::IRELAND, "IE"),
             (IbanCountry::LATVIA, "LV"),
         ]);
-        let expected_country_code = expected_country_codes.get(&country).unwrap();
+        let expected_country_code = expected_country_codes.get(country).unwrap();
 
         // when
         let country_code: String = iban.chars().take(2).collect();
@@ -407,7 +407,7 @@ mod tests {
         bank_code_allowed: &[&str],
         bank_code_len: usize,
         account_number_allowed: &[&str],
-    ) -> () {
+    ) {
         let bban = extract_bban(iban);
 
         let bank_code: String = bban.chars().take(bank_code_len).collect();

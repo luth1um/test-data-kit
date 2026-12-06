@@ -241,7 +241,7 @@ mod tests {
         let result = random_element(input).unwrap();
 
         // then
-        assert!(input.contains(&result));
+        assert!(input.contains(result));
     }
 
     #[test]

@@ -1,4 +1,4 @@
-pub fn assert_string_contains_only(str_to_check: &str, allowed_chars: &[&str]) -> () {
+pub fn assert_string_contains_only(str_to_check: &str, allowed_chars: &[&str]) {
     for element in str_to_check.chars() {
         let allowed = allowed_chars.contains(&element.to_string().as_str());
         assert!(
