@@ -13,3 +13,7 @@ crate-type = ["cdylib"]
 [dependencies]
 test-data-kit = {path = "../native_lib", features = ["wasm_js"]}
 wasm-bindgen = { version = "0.2.130" }
+
+[dev-dependencies]
+strum = "0.28.0"
+strum_macros = "0.28.0"
