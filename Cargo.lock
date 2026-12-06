@@ -121,7 +121,7 @@ dependencies = [
 
 [[package]]
 name = "test-data-kit"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "getrandom",
  "strum",
@@ -130,7 +130,7 @@ dependencies = [
 
 [[package]]
 name = "test-data-kit-wasm"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "test-data-kit",
  "wasm-bindgen",
