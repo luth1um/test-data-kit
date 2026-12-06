@@ -127,7 +127,7 @@ jobs:
         run: cargo install wasm-pack || true # ignore error if wasm-pack already exists
 
       - name: Build the project with wasm-pack
-        run: wasm-pack build --target bundler
+        run: wasm-pack build --target web
 
       - name: Upload build artifact
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release' || github.event_name == 'pull_request'
