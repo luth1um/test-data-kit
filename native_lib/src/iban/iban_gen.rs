@@ -4,9 +4,7 @@ use crate::util::generator_util::generate_multiple;
 use crate::util::random_util::{ALL_DIGITS, ALL_DIGITS_ALL_LETTERS, ALL_LETTERS};
 #[cfg(test)]
 use strum_macros::EnumIter;
-use wasm_bindgen::prelude::wasm_bindgen;
 
-#[wasm_bindgen(js_name = IBAN_COUNTRY)]
 #[cfg_attr(test, derive(EnumIter, Eq, Hash, PartialEq))]
 pub enum IbanCountry {
     ANDORRA,

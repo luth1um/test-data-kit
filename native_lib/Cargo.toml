@@ -1,0 +1,21 @@
+[package]
+name = "test-data-kit"
+version.workspace = true
+authors.workspace = true
+description.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+wasm_js = ["getrandom/wasm_js"]
+
+[dependencies]
+getrandom = "0.4.3"
+
+[dev-dependencies]
+strum = "0.28.0"
+strum_macros = "0.28.0"

@@ -13,9 +13,11 @@ permissions: {}
 
 env:
   NODE_VERSION: "26"
-  WASM_BUILD_ARTIFACT_NAME: "test-data-kit-build-output"
-  WASM_BUILD_ARTIFACT_FOLDER: "pkg"
-  WASM_TEST_FOLDER: "wasm_test"
+  WASM_BUILD_ARTIFACT_NAME: "test-data-kit-wasm-build-output"
+  WASM_FOLDER: "wasm_pkg"
+  WASM_BUILD_ARTIFACT_SUBFOLDER: "pkg"
+  WASM_BUILD_ARTIFACT_FOLDER: "${{ WASM_FOLDER }}/${{ WASM_BUILD_ARTIFACT_SUBFOLDER }}"
+  WASM_TEST_FOLDER: "${{ WASM_FOLDER }}/wasm_test"
   CARGO_TERM_COLOR: "always"
   CARGO_BUILD_WARNINGS: "deny"
 
@@ -121,13 +123,19 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-cargo-${{ steps.rust-version.outputs.version}}-release-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ steps.rust-version.outputs.version}}-wasm-release-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Install wasm-pack
         run: cargo install wasm-pack || true # ignore error if wasm-pack already exists
 
+      - name: Switch to wasm directory
+        run: cd "${{ env.WASM_FOLDER }}"
+
       - name: Build the project with wasm-pack
-        run: wasm-pack build --target web
+        run: |
+          wasm-pack build --target web --release
+          npm pkg set name=test-data-kit --prefix pkg
+          cp ../LICENSE-APACHE ../LICENSE-MIT "${{ env.WASM_BUILD_ARTIFACT_SUBFOLDER }}"
 
       - name: Upload build artifact
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release' || github.event_name == 'pull_request'

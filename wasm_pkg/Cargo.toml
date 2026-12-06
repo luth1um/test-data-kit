@@ -1,0 +1,15 @@
+[package]
+name = "test-data-kit-wasm"
+version.workspace = true
+authors.workspace = true
+description.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+test-data-kit = {path = "../native_lib", features = ["wasm_js"]}
+wasm-bindgen = { version = "0.2.130" }

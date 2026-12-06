@@ -5,6 +5,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "typecheck": "tsc --noEmit",
+    "build": "cd .. && wasm-pack build --target web --release && npm pkg set name=test-data-kit --prefix pkg",
     "test": "vitest run"
   },
   "devDependencies": {

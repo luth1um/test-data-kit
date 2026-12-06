@@ -126,6 +126,13 @@ dependencies = [
  "getrandom",
  "strum",
  "strum_macros",
+]
+
+[[package]]
+name = "test-data-kit-wasm"
+version = "0.3.0"
+dependencies = [
+ "test-data-kit",
  "wasm-bindgen",
 ]
 

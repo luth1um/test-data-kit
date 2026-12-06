@@ -1,4 +1,4 @@
 /target
-/pkg
 /.idea
-/wasm_test/node_modules
+wasm_pkg/pkg
+wasm_pkg/wasm_test/node_modules
