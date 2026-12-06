@@ -1,8 +1,7 @@
 use crate::util::random_util::push_random_chars;
 
 pub fn iban_checksum(iso_code: &str, bban: &str) -> Result<String, String> {
-    // TODO: write tests
-    if iso_code.len() != 2 || !iso_code.is_ascii() {
+    if iso_code.len() != 2 {
         return Err("Invalid country code".to_owned());
     }
 
@@ -46,7 +45,6 @@ pub fn random_simple_iban(
     account_number_chars: &[&str],
     account_number_len: usize,
 ) -> Result<String, String> {
-    // TODO: write tests
     let mut bban = String::new();
     push_random_chars(&mut bban, bank_code_chars, bank_code_len)?;
     push_random_chars(&mut bban, account_number_chars, account_number_len)?;
@@ -58,6 +56,9 @@ pub fn random_simple_iban(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
+    use crate::util::country_info::CountryInformation;
+    use crate::util::random_util::{ALL_DIGITS, ALL_DIGITS_ALL_LETTERS, ALL_LETTERS};
 
     #[test]
     fn iban_checksum_returns_correct_checksum_when_input_is_valid() {
@@ -77,5 +78,189 @@ mod tests {
             // then
             assert_eq!(result.unwrap(), expect);
         }
+    }
+
+    #[test]
+    fn iban_checksum_returns_err_when_iso_code_length_neq_2() {
+        // given
+        let incorrect_iso_codes = ["", "D", "ABC"];
+        let bban = "0999265OSEACLY40DG0XGCU";
+
+        for iso_code in incorrect_iso_codes {
+            // when
+            let result = iban_checksum(iso_code, bban);
+
+            // then
+            assert!(result.is_err());
+            assert_eq!(result.unwrap_err(), "Invalid country code".to_owned());
+        }
+    }
+
+    #[test]
+    fn iban_checksum_returns_err_when_iso_code_contains_non_alphabetic_char() {
+        // given
+        let non_ascii_alphabetic_iso_codes = ["3C", "A1", "Á"];
+        let bban = "0999265OSEACLY40DG0XGCU";
+
+        for iso_code in non_ascii_alphabetic_iso_codes {
+            // when
+            let result = iban_checksum(iso_code, bban);
+
+            // then
+            assert!(result.is_err());
+            assert_eq!(
+                result.unwrap_err(),
+                "Country code must contain two letters".to_owned()
+            );
+        }
+    }
+
+    #[test]
+    fn iban_checksum_returns_err_when_bban_contains_invalid_char() {
+        // given
+        let iso_code = CountryInformation::Greece.iso_3166_1_alpha_2();
+        let bban_invalid_chars = ["ABCEFG123456a", "ABCEFG123456á", "ABCEFG123456🙈"];
+
+        for bban in bban_invalid_chars {
+            // when
+            let result = iban_checksum(iso_code, bban);
+
+            // then
+            assert!(result.is_err());
+            assert_eq!(result.unwrap_err(), "Invalid character in BBAN".to_owned());
+        }
+    }
+
+    #[test]
+    fn random_simple_iban_produces_correct_length_when_called() {
+        // given
+        let iso_code = CountryInformation::Austria.iso_3166_1_alpha_2();
+        let bank_code_chars = ALL_DIGITS_ALL_LETTERS;
+        let bank_code_len = 10;
+        let account_number_chars = ALL_DIGITS_ALL_LETTERS;
+        let account_number_len = 11;
+        let expected_length = iso_code.len() + 2 + bank_code_len + account_number_len;
+
+        // when
+        let result = random_simple_iban(
+            iso_code,
+            bank_code_chars,
+            bank_code_len,
+            account_number_chars,
+            account_number_len,
+        )
+        .unwrap();
+
+        // then
+        assert_eq!(result.len(), expected_length);
+    }
+
+    #[test]
+    fn random_simple_iban_uses_only_allowed_chars_for_bank_code_when_called() {
+        // given
+        let iso_code = CountryInformation::Germany.iso_3166_1_alpha_2();
+        let bank_code_chars = ALL_LETTERS;
+        let bank_code_len = 10;
+        let account_number_chars = ALL_DIGITS;
+        let account_number_len = 10;
+
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let result = random_simple_iban(
+                iso_code,
+                bank_code_chars,
+                bank_code_len,
+                account_number_chars,
+                account_number_len,
+            )
+            .unwrap();
+
+            // then
+            for c in result.chars().skip(4).take(bank_code_len) {
+                assert!(bank_code_chars.contains(&c.to_string().as_str()));
+            }
+        }
+    }
+
+    #[test]
+    fn random_simple_iban_uses_only_allowed_chars_for_account_number_when_called() {
+        // given
+        let iso_code = CountryInformation::Latvia.iso_3166_1_alpha_2();
+        let bank_code_chars = ALL_LETTERS;
+        let bank_code_len = 10;
+        let account_number_chars = ALL_DIGITS;
+        let account_number_len = 10;
+
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let result = random_simple_iban(
+                iso_code,
+                bank_code_chars,
+                bank_code_len,
+                account_number_chars,
+                account_number_len,
+            )
+            .unwrap();
+
+            // then
+            for c in result
+                .chars()
+                .skip(4 + bank_code_len)
+                .take(account_number_len)
+            {
+                assert!(account_number_chars.contains(&c.to_string().as_str()));
+            }
+        }
+    }
+
+    #[test]
+    fn random_simple_iban_produces_iso_code_at_beginning_when_called() {
+        // given
+        let iso_code = CountryInformation::Croatia.iso_3166_1_alpha_2();
+        let bank_code_chars = ALL_DIGITS_ALL_LETTERS;
+        let bank_code_len = 6;
+        let account_number_chars = ALL_DIGITS_ALL_LETTERS;
+        let account_number_len = 6;
+
+        // when
+        let result = random_simple_iban(
+            iso_code,
+            bank_code_chars,
+            bank_code_len,
+            account_number_chars,
+            account_number_len,
+        )
+        .unwrap();
+
+        // then
+        let actual_iso_code: String = result.chars().take(2).collect();
+        assert_eq!(actual_iso_code, iso_code);
+    }
+
+    #[test]
+    fn random_simple_iban_produces_correct_checksum_when_called() {
+        // given
+        let iso_code = CountryInformation::Andorra.iso_3166_1_alpha_2();
+        let bank_code_chars = ALL_DIGITS_ALL_LETTERS;
+        let bank_code_len = 5;
+        let account_number_chars = ALL_DIGITS_ALL_LETTERS;
+        let account_number_len = 5;
+
+        // when
+        let result = random_simple_iban(
+            iso_code,
+            bank_code_chars,
+            bank_code_len,
+            account_number_chars,
+            account_number_len,
+        )
+        .unwrap();
+
+        // then
+        let bban: String = result.chars().skip(4).collect();
+        let checksum: String = result.chars().skip(2).take(2).collect();
+        let expected_checksum = iban_checksum(iso_code, &bban).unwrap();
+
+        assert_eq!(checksum, expected_checksum);
     }
 }

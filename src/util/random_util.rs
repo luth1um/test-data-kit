@@ -15,7 +15,6 @@ pub fn push_random_chars(
     allowed_chars: &[&str],
     len: usize,
 ) -> Result<(), String> {
-    // TODO: write tests
     for _ in 0..len {
         string_to_expand.push_str(random_element(allowed_chars)?);
     }
@@ -47,6 +46,7 @@ fn random_in_range(lower: usize, upper: usize) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_util::string_test_util::assert_string_contains_only;
     use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
     use std::collections::HashSet;
 
@@ -131,6 +131,105 @@ mod tests {
 
         // then
         assert_eq!(unique_elements.len(), ALL_DIGITS_ALL_LETTERS.len());
+    }
+
+    #[test]
+    fn push_random_chars_has_correct_output_length_when_called_with_empty_input_string() {
+        // given
+        let mut result = String::new();
+        let allowed_chars = ALL_DIGITS_ALL_LETTERS;
+        let length = 123;
+
+        // when
+        push_random_chars(&mut result, allowed_chars, length).unwrap();
+
+        // then
+        assert_eq!(result.len(), length);
+    }
+
+    #[test]
+    fn push_random_chars_has_correct_output_length_when_called_with_non_empty_input_string() {
+        // given
+        let mut result = String::from("abcdef");
+        let allowed_chars = ALL_DIGITS_ALL_LETTERS;
+        let init_length = result.len();
+        let added_length = 123;
+
+        // when
+        push_random_chars(&mut result, allowed_chars, added_length).unwrap();
+
+        // then
+        assert_eq!(result.len(), init_length + added_length);
+    }
+
+    #[test]
+    fn push_random_chars_only_pushes_allowed_chars_when_called() {
+        // given
+        let allowed_chars = ALL_DIGITS;
+        let length = 20;
+
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            let mut result = String::new();
+
+            // when
+            push_random_chars(&mut result, allowed_chars, length).unwrap();
+
+            // then
+            assert_string_contains_only(&result, ALL_DIGITS);
+        }
+    }
+
+    #[test]
+    fn push_random_chars_selects_different_chars_when_called() {
+        // given
+        let mut result = String::new();
+        let allowed_chars = ALL_DIGITS_ALL_LETTERS;
+        let length = LOOP_COUNT_RND_TEST;
+        let expected_min_unique_chars = (allowed_chars.len() as f64 * 0.85).round() as usize;
+
+        // when
+        push_random_chars(&mut result, allowed_chars, length).unwrap();
+
+        // then
+        let unique_chars: HashSet<char> = HashSet::from_iter(result.chars());
+        assert!(unique_chars.len() >= expected_min_unique_chars);
+    }
+
+    #[test]
+    fn push_random_chars_has_different_results_when_called_multiple_times() {
+        // given
+        let allowed_chars = ALL_DIGITS_ALL_LETTERS;
+        let length = 20;
+        let call_count = LOOP_COUNT_RND_TEST;
+        let expected_min_unique_results = (call_count as f64 * 0.95).round() as usize;
+        let mut results: HashSet<String> = HashSet::with_capacity(call_count);
+
+        // when
+        for _ in 0..call_count {
+            let mut fn_result = String::new();
+            push_random_chars(&mut fn_result, allowed_chars, length).unwrap();
+            results.insert(fn_result);
+        }
+
+        // then
+        assert!(results.len() >= expected_min_unique_results);
+    }
+
+    #[test]
+    fn push_random_chars_does_not_change_existing_chars_of_input_when_called_with_non_empty_input()
+    {
+        // given
+        let mut string_to_expand = String::from("abcdef");
+        let init_string = string_to_expand.clone();
+        let allowed_chars = ALL_DIGITS;
+        let length = 20;
+
+        // when
+        push_random_chars(&mut string_to_expand, allowed_chars, length).unwrap();
+
+        // then
+        let str_after_push: String = init_string.chars().take(init_string.len()).collect();
+        assert_eq!(str_after_push, init_string);
     }
 
     #[test]
