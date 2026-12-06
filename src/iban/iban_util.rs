@@ -20,8 +20,8 @@ pub fn iban_checksum(iso_code: &str, bban: &str) -> Result<String, String> {
         .chain(b"00".iter().copied())
     {
         let value = match c {
-            b'0'..=b'9' => (c - b'0') as u32,
-            b'A'..=b'Z' => (c - b'A' + 10) as u32,
+            b'0'..=b'9' => u32::from(c - b'0'),
+            b'A'..=b'Z' => u32::from(c - b'A' + 10),
             _ => return Err("Invalid character in BBAN".to_owned()),
         };
 
@@ -35,7 +35,7 @@ pub fn iban_checksum(iso_code: &str, bban: &str) -> Result<String, String> {
 
     let checksum = 98 - remainder;
 
-    Ok(format!("{:02}", checksum))
+    Ok(format!("{checksum:02}"))
 }
 
 pub fn random_simple_iban(
@@ -50,7 +50,7 @@ pub fn random_simple_iban(
     push_random_chars(&mut bban, account_number_chars, account_number_len)?;
 
     let checksum = iban_checksum(iso_code, &bban)?;
-    Ok(format!("{}{}{}", iso_code, checksum, bban))
+    Ok(format!("{iso_code}{checksum}{bban}"))
 }
 
 #[cfg(test)]

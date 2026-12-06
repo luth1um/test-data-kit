@@ -3,8 +3,7 @@ pub fn assert_string_contains_only(str_to_check: &str, allowed_chars: &[&str]) {
         let allowed = allowed_chars.contains(&element.to_string().as_str());
         assert!(
             allowed,
-            "string '{}' contains forbidden char '{}'",
-            str_to_check, element
+            "string '{str_to_check}' contains forbidden char '{element}'"
         );
     }
 }
