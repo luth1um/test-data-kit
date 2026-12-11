@@ -11,13 +11,18 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 28
+    versioning-strategy: increase
   - package-ecosystem: npm
-    directory: "/wasm_test"
+    directory: "/wasm_pkg/wasm_test"
     schedule:
       interval: "weekly"
     cooldown:
       default-days: 7
       semver-major-days: 28
+    versioning-strategy: increase
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     groups:
