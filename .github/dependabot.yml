@@ -11,7 +11,6 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 28
-    versioning-strategy: increase
   - package-ecosystem: npm
     directory: "/wasm_pkg/wasm_test"
     schedule:
