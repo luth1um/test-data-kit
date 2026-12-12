@@ -157,10 +157,7 @@ jobs:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release' || github.event_name == 'pull_request'
     strategy:
       matrix:
-        toolchain:
-          - stable
-          - beta
-          - nightly
+        toolchain: [stable, beta, nightly]
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
