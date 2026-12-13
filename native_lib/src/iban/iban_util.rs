@@ -14,11 +14,7 @@ pub fn iban_checksum(iso_code: &str, bban: &str) -> Result<String, String> {
     // 1. Move country code and checksum placeholder "00" to the end
     // 2. Replace letters with numbers (A=10, ..., Z=35)
     // 3. Calculate 98 - (number mod 97)
-    for c in bban
-        .bytes()
-        .chain(iso_code.bytes())
-        .chain(b"00".iter().copied())
-    {
+    for c in bban.bytes().chain(iso_code.bytes()).chain(b"00".to_owned()) {
         let value = match c {
             b'0'..=b'9' => u32::from(c - b'0'),
             b'A'..=b'Z' => u32::from(c - b'A' + 10),

@@ -27,7 +27,7 @@ pub fn random_iban_wasm(country: JsIbanCountry) -> String {
 /// @param country the country for which the IBANs will be generated
 /// @param amount the amount of IBANs that will be generated
 /// @returns an array of random IBANs for the specified country
-/// @throws {Error} if the generator encounters an unexpected internal issue
+/// @throws {Error} if `amount` is non-positive or the generator encounters an unexpected internal issue
 ///
 /// @example
 /// const iban = randomIbanMultiple(IBAN_COUNTRY.GERMANY, 2);
