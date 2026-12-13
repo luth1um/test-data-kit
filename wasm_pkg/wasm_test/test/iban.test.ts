@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 
-import { IBAN_COUNTRY, randomIban, randomIbanMultiple } from "../../pkg";
+import { IbanCountry, randomIban, randomIbanMultiple } from "../../pkg";
 
 const IBAN_MIN_LENGTH = 15; // shortest IBAN: Norway
 const IBAN_MAX_LENTH = 33; // longest IBAN: Russia
-const SUPPORTED_IBAN_COUNTRIES = Object.values(IBAN_COUNTRY).filter(
-  (value): value is IBAN_COUNTRY => typeof value === "number",
+const SUPPORTED_IBAN_COUNTRIES = Object.values(IbanCountry).filter(
+  (value): value is IbanCountry => typeof value === "number",
 );
 
 describe("The IBAN generator", () => {
@@ -15,7 +15,7 @@ describe("The IBAN generator", () => {
   });
 
   for (const country of SUPPORTED_IBAN_COUNTRIES) {
-    it(`should generate an IBAN when the selected country is ${IBAN_COUNTRY[country]}`, () => {
+    it(`should generate an IBAN when the selected country is ${IbanCountry[country]}`, () => {
       // when
       const result = randomIban(country);
 
@@ -23,7 +23,7 @@ describe("The IBAN generator", () => {
       expect(result.length).toBeGreaterThanOrEqual(IBAN_MIN_LENGTH);
       expect(result.length).toBeLessThanOrEqual(IBAN_MAX_LENTH);
     });
-    it(`should generate random values when the selected country is ${IBAN_COUNTRY[country]}`, () => {
+    it(`should generate random values when the selected country is ${IbanCountry[country]}`, () => {
       // when
       const result1 = randomIban(country);
       const result2 = randomIban(country);
@@ -32,7 +32,7 @@ describe("The IBAN generator", () => {
       expect(result1).not.toEqual(result2);
     });
 
-    it(`should generate an IBAN array when the selected country is ${IBAN_COUNTRY[country]}`, () => {
+    it(`should generate an IBAN array when the selected country is ${IbanCountry[country]}`, () => {
       // given
       const amount = 5;
 
@@ -47,7 +47,7 @@ describe("The IBAN generator", () => {
       });
     });
 
-    it(`should generate an IBAN array with random results when the selected country is ${IBAN_COUNTRY[country]}`, () => {
+    it(`should generate an IBAN array with random results when the selected country is ${IbanCountry[country]}`, () => {
       // given
       const amount = 2;
 

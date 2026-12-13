@@ -3,10 +3,11 @@ use strum_macros::EnumIter;
 use test_data_kit::IbanCountry;
 use wasm_bindgen::prelude::*;
 
-#[wasm_bindgen(js_name = IBAN_COUNTRY)]
+#[wasm_bindgen(js_name = IbanCountry)]
 #[cfg_attr(test, derive(EnumIter, Debug))]
 #[derive(PartialEq)]
 pub enum JsIbanCountry {
+    // use UPPER_CASE as this is exported to JavaScript
     ANDORRA,
     AUSTRIA,
     CROATIA,
@@ -21,15 +22,15 @@ pub enum JsIbanCountry {
 impl JsIbanCountry {
     pub fn to_tdk_iban_country(&self) -> IbanCountry {
         match self {
-            Self::ANDORRA => IbanCountry::ANDORRA,
-            Self::AUSTRIA => IbanCountry::AUSTRIA,
-            Self::CROATIA => IbanCountry::CROATIA,
-            Self::CYPRUS => IbanCountry::CYPRUS,
-            Self::GERMANY => IbanCountry::GERMANY,
-            Self::GREECE => IbanCountry::GREECE,
-            Self::ICELAND => IbanCountry::ICELAND,
-            Self::IRELAND => IbanCountry::IRELAND,
-            Self::LATVIA => IbanCountry::LATVIA,
+            Self::ANDORRA => IbanCountry::Andorra,
+            Self::AUSTRIA => IbanCountry::Austria,
+            Self::CROATIA => IbanCountry::Croatia,
+            Self::CYPRUS => IbanCountry::Cyprus,
+            Self::GERMANY => IbanCountry::Germany,
+            Self::GREECE => IbanCountry::Greece,
+            Self::ICELAND => IbanCountry::Iceland,
+            Self::IRELAND => IbanCountry::Ireland,
+            Self::LATVIA => IbanCountry::Latvia,
         }
     }
 }
@@ -39,15 +40,15 @@ fn tdk_iban_to_js_iban(country: &IbanCountry) -> JsIbanCountry {
     // The only purpose of this function is to produce compile errors when IbanCountry is expanded.
     // That way, a developer is reminded that this file also needs updates in case of a new IbanCountry.
     match country {
-        IbanCountry::ANDORRA => JsIbanCountry::ANDORRA,
-        IbanCountry::AUSTRIA => JsIbanCountry::AUSTRIA,
-        IbanCountry::CROATIA => JsIbanCountry::CROATIA,
-        IbanCountry::CYPRUS => JsIbanCountry::CYPRUS,
-        IbanCountry::GERMANY => JsIbanCountry::GERMANY,
-        IbanCountry::GREECE => JsIbanCountry::GREECE,
-        IbanCountry::ICELAND => JsIbanCountry::ICELAND,
-        IbanCountry::IRELAND => JsIbanCountry::IRELAND,
-        IbanCountry::LATVIA => JsIbanCountry::LATVIA,
+        IbanCountry::Andorra => JsIbanCountry::ANDORRA,
+        IbanCountry::Austria => JsIbanCountry::AUSTRIA,
+        IbanCountry::Croatia => JsIbanCountry::CROATIA,
+        IbanCountry::Cyprus => JsIbanCountry::CYPRUS,
+        IbanCountry::Germany => JsIbanCountry::GERMANY,
+        IbanCountry::Greece => JsIbanCountry::GREECE,
+        IbanCountry::Iceland => JsIbanCountry::ICELAND,
+        IbanCountry::Ireland => JsIbanCountry::IRELAND,
+        IbanCountry::Latvia => JsIbanCountry::LATVIA,
     }
 }
 

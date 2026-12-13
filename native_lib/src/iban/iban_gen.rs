@@ -7,15 +7,15 @@ use strum_macros::EnumIter;
 
 #[cfg_attr(test, derive(EnumIter, Eq, Hash, PartialEq))]
 pub enum IbanCountry {
-    ANDORRA,
-    AUSTRIA,
-    CROATIA,
-    CYPRUS,
-    GERMANY,
-    GREECE,
-    ICELAND,
-    IRELAND,
-    LATVIA,
+    Andorra,
+    Austria,
+    Croatia,
+    Cyprus,
+    Germany,
+    Greece,
+    Iceland,
+    Ireland,
+    Latvia,
 }
 
 pub fn generate_random_iban(country: &IbanCountry) -> Result<String, String> {
@@ -32,15 +32,15 @@ pub fn generate_random_iban_multiple(
 
 fn iban_fn_for_country(country: &IbanCountry) -> fn() -> Result<String, String> {
     match country {
-        IbanCountry::ANDORRA => random_iban_andorra,
-        IbanCountry::AUSTRIA => random_iban_austria,
-        IbanCountry::CROATIA => random_iban_croatia,
-        IbanCountry::CYPRUS => random_iban_cyprus,
-        IbanCountry::GERMANY => random_iban_germany,
-        IbanCountry::GREECE => random_iban_greece,
-        IbanCountry::ICELAND => random_iban_iceland,
-        IbanCountry::IRELAND => random_iban_ireland,
-        IbanCountry::LATVIA => random_iban_latvia,
+        IbanCountry::Andorra => random_iban_andorra,
+        IbanCountry::Austria => random_iban_austria,
+        IbanCountry::Croatia => random_iban_croatia,
+        IbanCountry::Cyprus => random_iban_cyprus,
+        IbanCountry::Germany => random_iban_germany,
+        IbanCountry::Greece => random_iban_greece,
+        IbanCountry::Iceland => random_iban_iceland,
+        IbanCountry::Ireland => random_iban_ireland,
+        IbanCountry::Latvia => random_iban_latvia,
     }
 }
 
@@ -206,15 +206,15 @@ mod tests {
     fn generate_random_iban_returns_iban_with_correct_length_for_every_input_country() {
         // given
         let expected_lengths = HashMap::from([
-            (IbanCountry::ANDORRA, 24),
-            (IbanCountry::AUSTRIA, 20),
-            (IbanCountry::CROATIA, 21),
-            (IbanCountry::CYPRUS, 28),
-            (IbanCountry::GERMANY, 22),
-            (IbanCountry::GREECE, 27),
-            (IbanCountry::ICELAND, 26),
-            (IbanCountry::IRELAND, 22),
-            (IbanCountry::LATVIA, 21),
+            (IbanCountry::Andorra, 24),
+            (IbanCountry::Austria, 20),
+            (IbanCountry::Croatia, 21),
+            (IbanCountry::Cyprus, 28),
+            (IbanCountry::Germany, 22),
+            (IbanCountry::Greece, 27),
+            (IbanCountry::Iceland, 26),
+            (IbanCountry::Ireland, 22),
+            (IbanCountry::Latvia, 21),
         ]);
 
         for country in IbanCountry::iter() {
@@ -234,7 +234,7 @@ mod tests {
         let amount = 23;
 
         // when
-        let result = generate_random_iban_multiple(&IbanCountry::ICELAND, amount).unwrap();
+        let result = generate_random_iban_multiple(&IbanCountry::Iceland, amount).unwrap();
 
         // then
         assert_eq!(result.len(), amount as usize);
@@ -256,7 +256,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_andorra() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::ANDORRA;
+            let country = IbanCountry::Andorra;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -270,7 +270,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_austria() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::AUSTRIA;
+            let country = IbanCountry::Austria;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -284,7 +284,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_croatia() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::CROATIA;
+            let country = IbanCountry::Croatia;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -298,7 +298,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_cyprus() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::CYPRUS;
+            let country = IbanCountry::Cyprus;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -312,7 +312,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_germany() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::GERMANY;
+            let country = IbanCountry::Germany;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -326,7 +326,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_greece() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::GREECE;
+            let country = IbanCountry::Greece;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -340,7 +340,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_iceland() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::ICELAND;
+            let country = IbanCountry::Iceland;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -354,7 +354,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_ireland() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::IRELAND;
+            let country = IbanCountry::Ireland;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -368,7 +368,7 @@ mod tests {
     fn generate_random_iban_matches_the_bban_format_when_country_is_latvia() {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // given
-            let country = IbanCountry::LATVIA;
+            let country = IbanCountry::Latvia;
 
             // when
             let iban = generate_random_iban(&country).unwrap();
@@ -381,15 +381,15 @@ mod tests {
     fn assert_iban_country_code(country: &IbanCountry, iban: &str) {
         // given
         let expected_country_codes = HashMap::from([
-            (IbanCountry::ANDORRA, "AD"),
-            (IbanCountry::AUSTRIA, "AT"),
-            (IbanCountry::CROATIA, "HR"),
-            (IbanCountry::CYPRUS, "CY"),
-            (IbanCountry::GERMANY, "DE"),
-            (IbanCountry::GREECE, "GR"),
-            (IbanCountry::ICELAND, "IS"),
-            (IbanCountry::IRELAND, "IE"),
-            (IbanCountry::LATVIA, "LV"),
+            (IbanCountry::Andorra, "AD"),
+            (IbanCountry::Austria, "AT"),
+            (IbanCountry::Croatia, "HR"),
+            (IbanCountry::Cyprus, "CY"),
+            (IbanCountry::Germany, "DE"),
+            (IbanCountry::Greece, "GR"),
+            (IbanCountry::Iceland, "IS"),
+            (IbanCountry::Ireland, "IE"),
+            (IbanCountry::Latvia, "LV"),
         ]);
         let expected_country_code = expected_country_codes.get(country).unwrap();
 
