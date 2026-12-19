@@ -33,7 +33,22 @@ pub enum BicCountry {
     VaticanCity,
 }
 
-pub fn generate_random_bic_for_country(country_code: &str) -> Result<String, String> {
+pub fn generate_random_bic(country: &BicCountry) -> Result<String, String> {
+    // TODO: write tests
+    let country_code = code_for_bic_country(country);
+    generate_random_bic_for_code(country_code)
+}
+
+pub fn generate_random_bic_multiple(
+    country: &BicCountry,
+    amount: i32,
+) -> Result<Vec<String>, String> {
+    // TODO: write tests
+    let country_code = code_for_bic_country(country);
+    generate_random_bic_for_code_multiple(country_code, amount)
+}
+
+pub fn generate_random_bic_for_code(country_code: &str) -> Result<String, String> {
     // TODO: write tests
     let bank_code = random_bank_code()?;
     let location_code = random_location_code()?;
@@ -43,28 +58,34 @@ pub fn generate_random_bic_for_country(country_code: &str) -> Result<String, Str
     ))
 }
 
-pub fn generate_random_bic_for_country_multiple(
+pub fn generate_random_bic_for_code_multiple(
     country_code: &str,
     amount: i32,
 ) -> Result<Vec<String>, String> {
     // TODO: write tests
-    let gen_fn = || generate_random_bic_for_country(country_code);
+    let gen_fn = || generate_random_bic_for_code(country_code);
     generate_multiple(&gen_fn, amount)
 }
 
-pub fn generate_random_bic(country: &BicCountry) -> Result<String, String> {
+pub fn validate_bic_country_code(country_code: &str) -> Result<(), String> {
     // TODO: write tests
-    let country_code = code_for_bic_country(country);
-    generate_random_bic_for_country(country_code)
-}
-
-pub fn generate_random_bic_multiple(
-    country: &BicCountry,
-    amount: i32,
-) -> Result<Vec<String>, String> {
-    // TODO: write tests
-    let country_code = code_for_bic_country(country);
-    generate_random_bic_for_country_multiple(country_code, amount)
+    if country_code.len() != 2 {
+        return Err(format!(
+            "Country code must consist of two chars (found {country_code})"
+        ));
+    }
+    if !country_code.bytes().all(|b| b.is_ascii_alphabetic()) {
+        return Err(format!(
+            "Country code must be upper-case ASCII alphabetic only (found {country_code})"
+        ));
+    }
+    let upper_cased = country_code.to_uppercase();
+    if country_code != upper_cased {
+        return Err(format!(
+            "Country code must be upper case only (found {country_code}, expected {upper_cased})"
+        ));
+    }
+    Ok(())
 }
 
 fn code_for_bic_country(country: &BicCountry) -> &str {

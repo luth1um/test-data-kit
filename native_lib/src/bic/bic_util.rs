@@ -23,7 +23,7 @@ pub fn random_location_code() -> Result<String, String> {
 
 pub fn random_branch_code() -> Result<String, String> {
     // TODO: write tests
-    // 20% chance to return code for head office (either "XXX" or empty)
+    // 10% chance to return code for head office (either "XXX" or empty)
     if random_choice_with_probability(0.1)? {
         return if random_choice()? {
             Ok(BRANCH_CODE_HEAD_OFFICE.to_owned())
