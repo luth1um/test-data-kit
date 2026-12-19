@@ -12,14 +12,15 @@ mod iban;
 mod test_util;
 mod util;
 
-/// Generates a random BIC (Business Identifier Code) for the given country. BICs are generated such
-/// that they satisfy the official structure (e.g., the first four characters can only be letters).
-/// Apart from that, the data is generated randomly, such that overlaps with real-world data is
-/// purely coincidental.
+/// Generates a random BIC (Business Identifier Code) for the given country.
 ///
-/// If you want to generate a BIC for a country that is not available in the BicCountry enum, you
-/// can use random_bic_for_code. However, if the country is available as part of the enum, we
-/// recommend using the enum to avoid typos.
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
+/// characters can only be letters). Apart from that, the data is generated randomly, such that
+/// overlaps with real-world data is purely coincidental.
+///
+/// If you want to generate a BIC for a country that is not available in the [`BicCountry`] enum,
+/// you can use [`random_bic_for_code`]. However, if the country is available as part of the enum,
+/// we recommend using the enum to avoid typos.
 ///
 /// # Error Results
 ///
@@ -41,19 +42,25 @@ mod util;
 /// assert_eq!(country_code, "DE");
 /// ```
 pub fn random_bic(country: &BicCountry) -> Result<String, String> {
+    // TODO: add "cargo doc" to static analysis
     // TODO: add integration tests for Rust lib
     generate_random_bic(country)
 }
 
-/// Generates the specified amount of BICs (Business Identifier Codes) for the given country. BICs
-/// are generated such that they satisfy the official structure (e.g., the first four characters can
-/// only be letters). Apart from that, the data is generated randomly, such that overlaps with
-/// real-world data is purely coincidental.
+/// Generates the specified amount of BICs (Business Identifier Codes) for the given country.
+///
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
+/// characters can only be letters). Apart from that, the data is generated randomly, such that
+/// overlaps with real-world data is purely coincidental.
+///
+/// If you want to generate BICs for a country that is not available in the [`BicCountry`] enum,
+/// you can use [`random_bic_for_code_multiple`]. However, if the country is available as part of
+/// the enum, we recommend using the enum to avoid typos.
 ///
 /// # Error Results
 ///
-/// The specified amount of BICs is expected to be positive. If this is not the case, an error
-/// result is returned.
+/// The specified amount of BICs is expected to be positive (i.e., `amount > 0`). If this is not the
+/// case, an error result is returned.
 ///
 /// Apart from that, the generator should not return errors. Additional errors would only occur in
 /// case there are any issues with the underlying random number generator. In these cases, we don't
@@ -75,16 +82,18 @@ pub fn random_bic(country: &BicCountry) -> Result<String, String> {
 /// ```
 pub fn random_bic_multiple(country: &BicCountry, amount: i32) -> Result<Vec<String>, String> {
     // TODO: add integration tests for Rust lib
+    // TODO: change amount to u32
     generate_random_bic_multiple(country, amount)
 }
 
-/// Generates a random BIC (Business Identifier Code) for the given country code. BICs are generated
-/// such that they satisfy the official structure (e.g., the first four characters can only be
-/// letters). Apart from that, the data is generated randomly, such that overlaps with real-world
-/// data is purely coincidental.
+/// Generates a random BIC (Business Identifier Code) for the given country code.
 ///
-/// If you want to generate a BIC for a country that is available in the BicCountry enum, you should
-/// use random_bic instead to avoid typos.
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
+/// characters can only be letters). Apart from that, the data is generated randomly, such that
+/// overlaps with real-world data is purely coincidental.
+///
+/// If you want to generate a BIC for a country that is available in the [`BicCountry`] enum, you
+/// should use [`random_bic`] instead to avoid typos.
 ///
 /// # Error Results
 ///
@@ -121,18 +130,20 @@ pub fn random_bic_for_code(country_code: &str) -> Result<String, String> {
 }
 
 /// Generates the specified amound of random BICs (Business Identifier Codes) for the given country
-/// code. BICs are generated such that they satisfy the official structure (e.g., the first four
+/// code.
+///
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
 /// characters can only be letters). Apart from that, the data is generated randomly, such that
 /// overlaps with real-world data is purely coincidental.
 ///
-/// If you want to generate a BIC for a country that is available in the BicCountry enum, you should
-/// use random_bic_multiple instead to avoid typos.
+/// If you want to generate a BIC for a country that is available in the [`BicCountry`] enum, you
+/// should use [`random_bic_multiple`] instead to avoid typos.
 ///
 /// # Error Results
 ///
 /// The country code is expected to be an upper-case ASCII two-letter input. If this is not the
 /// case, an error result is returned. Additionally, the specified amount of BICs is expected to be
-/// positive. If this is not the case, an error result is returned.
+/// positive (i.e., `amount > 0`). If this is not the case, an error result is returned.
 ///
 /// Apart from that, the generator should not return errors. Additional errors would only occur in
 /// case there are any issues with the underlying random number generator. In these cases, we don't
@@ -162,6 +173,7 @@ pub fn random_bic_for_code_multiple(
     amount: i32,
 ) -> Result<Vec<String>, String> {
     // TODO: add integration tests for Rust lib
+    // TODO: change amount to u32
     validate_bic_country_code(country_code)?;
     generate_random_bic_for_code_multiple(country_code, amount)
 }
@@ -175,5 +187,6 @@ pub fn random_iban(country: &IbanCountry) -> Result<String, String> {
 pub fn random_iban_multiple(country: &IbanCountry, amount: i32) -> Result<Vec<String>, String> {
     // TODO: add integration tests for Rust lib
     // TODO: add doc comment
+    // TODO: change amount to u32
     generate_random_iban_multiple(country, amount)
 }

@@ -5,6 +5,7 @@ use crate::util::random_util::{ALL_DIGITS, ALL_DIGITS_ALL_LETTERS, ALL_LETTERS};
 #[cfg(test)]
 use strum_macros::EnumIter;
 
+/// Represents all countries for which an IBAN generation is implemented.
 #[cfg_attr(test, derive(EnumIter, Eq, Hash, PartialEq))]
 pub enum IbanCountry {
     Andorra,

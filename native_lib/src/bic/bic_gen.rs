@@ -2,6 +2,7 @@ use crate::bic::bic_util::{random_bank_code, random_branch_code, random_location
 use crate::util::country_info::CountryInformation;
 use crate::util::generator_util::generate_multiple;
 
+/// Represents all countries for which an BIC generation is implemented.
 pub enum BicCountry {
     Andorra,
     Austria,
