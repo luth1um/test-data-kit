@@ -2,35 +2,63 @@ use crate::bic::bic_util::{random_bank_code, random_branch_code, random_location
 use crate::util::country_info::CountryInformation;
 use crate::util::generator_util::generate_multiple;
 
-/// Represents all countries for which an BIC generation is implemented.
+/// Represents all countries for which BIC generation is implemented.
 pub enum BicCountry {
+    /// BIC country input for Andorra.
     Andorra,
+    /// BIC country input for Austria.
     Austria,
+    /// BIC country input for Belgium.
     Belgium,
+    /// BIC country input for Bulgaria.
     Bulgaria,
+    /// BIC country input for Croatia.
     Croatia,
+    /// BIC country input for Cyprus.
     Cyprus,
+    /// BIC country input for France.
     France,
+    /// BIC country input for Germany.
     Germany,
+    /// BIC country input for Greece.
     Greece,
+    /// BIC country input for Iceland.
     Iceland,
+    /// BIC country input for Ireland.
     Ireland,
+    /// BIC country input for Italy.
     Italy,
+    /// BIC country input for Latvia.
     Latvia,
+    /// BIC country input for Liechtenstein.
     Liechtenstein,
+    /// BIC country input for Lithuania.
     Lithuania,
+    /// BIC country input for Luxembourg.
     Luxembourg,
+    /// BIC country input for Malta.
     Malta,
+    /// BIC country input for Moldova.
     Moldova,
+    /// BIC country input for Monaco.
     Monaco,
+    /// BIC country input for the Netherlands.
     Netherlands,
+    /// BIC country input for Norway.
     Norway,
+    /// BIC country input for Poland.
     Poland,
+    /// BIC country input for Romania.
     Romania,
+    /// BIC country input for Russia.
     Russia,
+    /// BIC country input for San Marino.
     SanMarino,
+    /// BIC country input for Spain.
     Spain,
+    /// BIC country input for Switzerland.
     Switzerland,
+    /// BIC country input for Vatican City.
     VaticanCity,
 }
 
