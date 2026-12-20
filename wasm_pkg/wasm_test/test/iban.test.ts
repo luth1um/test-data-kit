@@ -57,5 +57,7 @@ describe("The IBAN generator", () => {
       // then
       expect(result[0]).not.toEqual(result[1]);
     });
+    
+    // TODO: test that randomIbanMultiple throws error when amount is non-positive
   }
 });

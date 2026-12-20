@@ -78,8 +78,10 @@ fn random_in_range(lower: usize, upper: usize) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_util::random_test_util::{
+        DEFAULT_MIN_UNIQUE_RATIO, LOOP_COUNT_RND_TEST, assert_random_result,
+    };
     use crate::test_util::string_test_util::assert_string_contains_only;
-    use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
     use std::collections::HashSet;
 
     #[test]
@@ -425,18 +427,12 @@ mod tests {
         // given
         let lower: usize = 0;
         let upper: usize = 1_000_000_000;
-        let loop_count = LOOP_COUNT_RND_TEST;
-        let expected_min_different_results = loop_count as f32 * 0.99;
-        let mut results: HashSet<usize> = HashSet::with_capacity(loop_count);
 
-        // when
-        for _ in 0..loop_count {
-            let result = random_in_range(lower, upper);
-            results.insert(result.unwrap());
-        }
-
-        // then
-        assert!(results.len() as f32 > expected_min_different_results);
+        // when / then
+        assert_random_result(
+            &(|| random_in_range(lower, upper)),
+            DEFAULT_MIN_UNIQUE_RATIO,
+        );
     }
 
     #[test]

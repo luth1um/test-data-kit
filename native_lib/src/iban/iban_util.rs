@@ -52,7 +52,9 @@ pub fn random_simple_iban(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
+    use crate::test_util::random_test_util::{
+        DEFAULT_MIN_UNIQUE_RATIO, LOOP_COUNT_RND_TEST, assert_random_result,
+    };
     use crate::util::country_info::CountryInformation;
     use crate::util::random_util::{ALL_DIGITS, ALL_DIGITS_ALL_LETTERS, ALL_LETTERS};
 
@@ -258,5 +260,22 @@ mod tests {
         let expected_checksum = iban_checksum(iso_code, &bban).unwrap();
 
         assert_eq!(checksum, expected_checksum);
+    }
+
+    #[test]
+    fn random_simple_iban_produces_random_results_when_called() {
+        // given
+        let iban_func = || {
+            random_simple_iban(
+                CountryInformation::Croatia.iso_3166_1_alpha_2(),
+                ALL_DIGITS_ALL_LETTERS,
+                6,
+                ALL_DIGITS_ALL_LETTERS,
+                6,
+            )
+        };
+
+        // when / then
+        assert_random_result(&iban_func, DEFAULT_MIN_UNIQUE_RATIO);
     }
 }

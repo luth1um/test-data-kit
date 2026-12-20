@@ -148,8 +148,8 @@ fn random_iban_latvia() -> Result<String, String> {
 mod tests {
     use super::*;
     use crate::iban::iban_util::iban_checksum;
+    use crate::test_util::random_test_util::LOOP_COUNT_RND_TEST;
     use crate::test_util::string_test_util::assert_string_contains_only;
-    use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
     use std::collections::{HashMap, HashSet};
     use strum::IntoEnumIterator;
 
