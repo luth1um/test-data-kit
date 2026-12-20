@@ -1,3 +1,7 @@
+#![warn(missing_docs)]
+
+//! TODO: Add crate docs here.
+
 use crate::bic::bic_gen::{
     generate_random_bic, generate_random_bic_for_code, generate_random_bic_for_code_multiple,
     generate_random_bic_multiple, validate_bic_country_code,
@@ -42,7 +46,6 @@ mod util;
 /// assert_eq!(country_code, "DE");
 /// ```
 pub fn random_bic(country: &BicCountry) -> Result<String, String> {
-    // TODO: add "cargo doc" to static analysis
     // TODO: add integration tests for Rust lib
     generate_random_bic(country)
 }
