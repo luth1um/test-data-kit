@@ -62,6 +62,8 @@ pub enum BicCountry {
     VaticanCity,
 }
 
+// TODO: add more BIC countries
+
 /// Generates a random BIC (Business Identifier Code) for the given country.
 ///
 /// BICs are generated such that they satisfy the official structure (e.g., the first four
@@ -92,7 +94,6 @@ pub enum BicCountry {
 /// assert_eq!(country_code, "DE");
 /// ```
 pub fn random_bic(country: &BicCountry) -> Result<String, String> {
-    // TODO: write tests
     let country_code = code_for_bic_country(country);
     random_bic_for_code(country_code)
 }
@@ -131,7 +132,6 @@ pub fn random_bic(country: &BicCountry) -> Result<String, String> {
 /// }
 /// ```
 pub fn random_bic_multiple(country: &BicCountry, amount: i32) -> Result<Vec<String>, String> {
-    // TODO: write tests
     // TODO: change amount to u32
     let country_code = code_for_bic_country(country);
     random_bic_for_code_multiple(country_code, amount)
@@ -175,7 +175,6 @@ pub fn random_bic_multiple(country: &BicCountry, amount: i32) -> Result<Vec<Stri
 /// assert!(invalid.is_err());
 /// ```
 pub fn random_bic_for_code(country_code: &str) -> Result<String, String> {
-    // TODO: write tests
     validate_bic_country_code(country_code)?;
 
     let bank_code = random_bank_code()?;
@@ -230,7 +229,6 @@ pub fn random_bic_for_code_multiple(
     country_code: &str,
     amount: i32,
 ) -> Result<Vec<String>, String> {
-    // TODO: write tests
     // TODO: change amount to u32
     validate_bic_country_code(country_code)?;
     let gen_fn = || random_bic_for_code(country_code);
@@ -238,8 +236,6 @@ pub fn random_bic_for_code_multiple(
 }
 
 fn validate_bic_country_code(country_code: &str) -> Result<(), String> {
-    // TODO: pub not needed?
-    // TODO: write tests
     if country_code.len() != 2 {
         return Err(format!(
             "Country code must consist of two chars (found {country_code})"
@@ -289,5 +285,144 @@ fn code_for_bic_country(country: &BicCountry) -> &str {
         BicCountry::Spain => CountryInformation::Spain.iso_3166_1_alpha_2(),
         BicCountry::Switzerland => CountryInformation::Switzerland.iso_3166_1_alpha_2(),
         BicCountry::VaticanCity => CountryInformation::VaticanCity.iso_3166_1_alpha_2(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_util::random_test_util::{DEFAULT_MIN_UNIQUE_RATIO, assert_random_result};
+
+    #[test]
+    fn random_bic_has_random_output_when_called() {
+        assert_random_result(
+            &(|| random_bic(&BicCountry::Liechtenstein)),
+            DEFAULT_MIN_UNIQUE_RATIO,
+        );
+    }
+
+    #[test]
+    fn random_bic_sometimes_returns_length_8_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_sometimes_returns_length_11_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_starts_with_a_bank_code_when_called() {
+        // TODO: implement test (first 4 chars are correct)
+    }
+
+    #[test]
+    fn random_bic_contains_location_code_when_called() {
+        // TODO: implement test (check for exact chars for input country)
+    }
+
+    #[test]
+    fn random_bic_ends_with_optional_branch_code_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_has_correct_location_code_for_every_bic_country() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_multiple_has_random_output_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_multiple_sometimes_returns_length_8_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_multiple_sometimes_returns_length_11_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_multiple_starts_with_a_bank_code_when_called() {
+        // TODO: implement test (first 4 chars are correct)
+    }
+
+    #[test]
+    fn random_bic_multiple_contains_location_code_when_called() {
+        // TODO: implement test (check for exact chars for input country)
+    }
+
+    #[test]
+    fn random_bic_multiple_ends_with_optional_branch_code_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_multiple_has_correct_location_code_for_every_bic_country() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_has_random_output_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_sometimes_returns_length_8_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_sometimes_returns_length_11_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_starts_with_a_bank_code_when_called() {
+        // TODO: implement test (first 4 chars are correct)
+    }
+
+    #[test]
+    fn random_bic_for_code_contains_location_code_when_called() {
+        // TODO: implement test (check for exact chars for input country)
+    }
+
+    #[test]
+    fn random_bic_for_code_ends_with_optional_branch_code_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_multiple_has_random_output_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_multiple_sometimes_returns_length_8_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_multiple_sometimes_returns_length_11_when_called() {
+        // TODO: implement test
+    }
+
+    #[test]
+    fn random_bic_for_code_multiple_starts_with_a_bank_code_when_called() {
+        // TODO: implement test (first 4 chars are correct)
+    }
+
+    #[test]
+    fn random_bic_for_code_multiple_contains_location_code_when_called() {
+        // TODO: implement test (check for exact chars for input country)
+    }
+
+    #[test]
+    fn random_bic_for_code_multiple_ends_with_optional_branch_code_when_called() {
+        // TODO: implement test
     }
 }

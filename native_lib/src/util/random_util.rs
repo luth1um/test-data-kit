@@ -46,7 +46,6 @@ pub fn random_element<T>(elements: &[T]) -> Result<&T, String> {
 }
 
 pub fn random_choice_with_probability(probability: f64) -> Result<bool, String> {
-    // TODO: write tests (always true, always false, mix)
     if probability < 0.0 || probability > 1.0 {
         return Err("Probability must be between 0.0 and 1.0".to_owned());
     }
@@ -61,7 +60,6 @@ pub fn random_choice_with_probability(probability: f64) -> Result<bool, String> 
 }
 
 pub fn random_choice() -> Result<bool, String> {
-    // TODO: write tests
     random_choice_with_probability(0.5)
 }
 
@@ -388,6 +386,129 @@ mod tests {
         // then
         assert!(result.is_err());
         assert_eq!(result, Err(expected_err_msg.to_owned()));
+    }
+
+    #[test]
+    fn random_choice_with_probability_always_returns_true_when_probability_is_one() {
+        // given
+        let always_true = 1.0;
+
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let choice = random_choice_with_probability(always_true).unwrap();
+
+            // then
+            assert!(choice);
+        }
+    }
+
+    #[test]
+    fn random_choice_with_probability_always_returns_false_when_probability_is_zero() {
+        // given
+        let always_false = 0.0;
+
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let choice = random_choice_with_probability(always_false).unwrap();
+
+            // then
+            assert!(!choice);
+        }
+    }
+
+    #[test]
+    fn random_choice_with_probability_returns_mixed_results_when_probability_is_50_50() {
+        // given
+        let probability = 0.5;
+        let mut true_count: u32 = 0;
+
+        let loop_count = LOOP_COUNT_RND_TEST;
+        let min_expected_true = (loop_count as f64 * 0.3) as u32;
+        let max_expected_true = (loop_count as f64 * 0.7) as u32;
+
+        // when
+        for _ in 0..loop_count {
+            if random_choice_with_probability(probability).unwrap() {
+                true_count += 1;
+            }
+        }
+
+        // then
+        assert!(
+            true_count >= min_expected_true,
+            "Expected at least {} true returns (got {})",
+            min_expected_true,
+            true_count
+        );
+        assert!(
+            true_count <= max_expected_true,
+            "Expected at most {} true returns (got {})",
+            max_expected_true,
+            true_count
+        );
+    }
+
+    #[test]
+    fn random_choice_with_probability_returns_err_when_probability_is_less_than_zero() {
+        // given
+        let invalid = 0.0 - f64::EPSILON;
+
+        // when
+        let result = random_choice_with_probability(invalid);
+
+        // then
+        assert!(result.is_err());
+        assert_eq!(
+            result.unwrap_err(),
+            "Probability must be between 0.0 and 1.0"
+        );
+    }
+
+    #[test]
+    fn random_choice_with_probability_returns_err_when_probability_is_greater_than_one() {
+        // given
+        let invalid = 1.0 + f64::EPSILON;
+
+        // when
+        let result = random_choice_with_probability(invalid);
+
+        // then
+        assert!(result.is_err());
+        assert_eq!(
+            result.unwrap_err(),
+            "Probability must be between 0.0 and 1.0"
+        );
+    }
+
+    #[test]
+    fn random_choice_returns_mixed_results_when_called() {
+        // given
+        let mut true_count: u32 = 0;
+
+        let loop_count = LOOP_COUNT_RND_TEST;
+        let min_expected_true = (loop_count as f64 * 0.3) as u32;
+        let max_expected_true = (loop_count as f64 * 0.7) as u32;
+
+        // when
+        for _ in 0..loop_count {
+            if random_choice().unwrap() {
+                true_count += 1;
+            }
+        }
+
+        // then
+        assert!(
+            true_count >= min_expected_true,
+            "Expected at least {} true returns (got {})",
+            min_expected_true,
+            true_count
+        );
+        assert!(
+            true_count <= max_expected_true,
+            "Expected at most {} true returns (got {})",
+            max_expected_true,
+            true_count
+        );
     }
 
     #[test]

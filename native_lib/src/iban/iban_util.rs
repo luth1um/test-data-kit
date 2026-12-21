@@ -55,6 +55,7 @@ mod tests {
     use crate::test_util::random_test_util::{
         DEFAULT_MIN_UNIQUE_RATIO, LOOP_COUNT_RND_TEST, assert_random_result,
     };
+    use crate::test_util::string_test_util::assert_string_contains_only;
     use crate::util::country_info::CountryInformation;
     use crate::util::random_util::{ALL_DIGITS, ALL_DIGITS_ALL_LETTERS, ALL_LETTERS};
 
@@ -174,9 +175,8 @@ mod tests {
             .unwrap();
 
             // then
-            for c in result.chars().skip(4).take(bank_code_len) {
-                assert!(bank_code_chars.contains(&c.to_string().as_str()));
-            }
+            let bank_code: String = result.chars().skip(4).take(bank_code_len).collect();
+            assert_string_contains_only(&bank_code, bank_code_chars);
         }
     }
 
@@ -201,13 +201,8 @@ mod tests {
             .unwrap();
 
             // then
-            for c in result
-                .chars()
-                .skip(4 + bank_code_len)
-                .take(account_number_len)
-            {
-                assert!(account_number_chars.contains(&c.to_string().as_str()));
-            }
+            let account_number: String = result.chars().skip(4 + bank_code_len).collect();
+            assert_string_contains_only(&account_number, account_number_chars);
         }
     }
 
