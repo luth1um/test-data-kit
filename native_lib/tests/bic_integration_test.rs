@@ -1,9 +1,13 @@
-use test_data_kit::{random_bic_for_code, random_bic_for_code_multiple, random_bic_multiple, BicCountry, random_bic};
+use test_data_kit::{
+    BicCountry, random_bic, random_bic_for_code, random_bic_for_code_multiple, random_bic_multiple,
+};
+
+const LOOP_COUNT_RND_TEST: usize = 1000;
 
 #[test]
 fn random_bic_returns_random_bic_when_called() {
     // given
-    let bic_gen = || random_bic(&BicCountry::Monaco);
+    let bic_gen = || random_bic(&BicCountry::Monaco).unwrap();
 
     // when
     let first = bic_gen();
@@ -15,22 +19,55 @@ fn random_bic_returns_random_bic_when_called() {
 
 #[test]
 fn random_bic_returns_only_length_8_or_11_for_every_bic_country_when_called() {
-    // TODO: implement test
+    for _ in 0..LOOP_COUNT_RND_TEST {
+        // when
+        let bic = random_bic(&BicCountry::Romania).unwrap();
+
+        // then
+        let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
+        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+    }
 }
 
 #[test]
 fn random_bic_multiple_returns_random_bic_when_called() {
-    // TODO: implement test
+    // given
+    let amount = 2;
+
+    // when
+    let bics = random_bic_multiple(&BicCountry::Germany, amount).unwrap();
+    let first = bics.first().unwrap();
+    let second = bics.last().unwrap();
+
+    // then
+    assert_ne!(first, second);
 }
 
 #[test]
 fn random_bic_multiple_returns_specified_amount_when_called() {
-    // TODO: implement test
+    // given
+    let amount = 19;
+
+    // when
+    let bics = random_bic_multiple(&BicCountry::Andorra, amount).unwrap();
+
+    // then
+    assert_eq!(bics.len(), amount as usize);
 }
 
 #[test]
 fn random_bic_multiple_returns_only_length_8_or_11_for_every_bic_country_when_called() {
-    // TODO: implement test
+    // given
+    let amount = LOOP_COUNT_RND_TEST as i32;
+
+    // when
+    let bics = random_bic_multiple(&BicCountry::Andorra, amount).unwrap();
+
+    // then
+    for bic in bics {
+        let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
+        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+    }
 }
 
 #[test]
@@ -48,12 +85,27 @@ fn random_bic_multiple_returns_err_when_amount_is_zero() {
 
 #[test]
 fn random_bic_for_code_returns_random_bic_when_called() {
-    // TODO: implement test
+    // given
+    let bic_gen = || random_bic_for_code("QX").unwrap();
+
+    // when
+    let first = bic_gen();
+    let second = bic_gen();
+
+    // then
+    assert_ne!(first, second);
 }
 
 #[test]
 fn random_bic_for_code_returns_only_length_8_or_11_for_every_bic_country_when_called() {
-    // TODO: implement test
+    for _ in 0..LOOP_COUNT_RND_TEST {
+        // when
+        let bic = random_bic_for_code("XY").unwrap();
+
+        // then
+        let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
+        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+    }
 }
 
 #[test]
@@ -72,18 +124,43 @@ fn random_bic_for_code_returns_err_when_country_code_is_invalid() {
 
 #[test]
 fn random_bic_for_code_multiple_returns_random_bic_when_called() {
-    // TODO: implement test
+    // given
+    let amount = 2;
+
+    // when
+    let bics = random_bic_for_code_multiple("PQ", amount).unwrap();
+    let first = bics.first().unwrap();
+    let second = bics.last().unwrap();
+
+    // then
+    assert_ne!(first, second);
 }
 
 #[test]
 fn random_bic_for_code_multiple_returns_specified_amount_when_called() {
-    // TODO: implement test
+    // given
+    let amount = 23;
+
+    // when
+    let bics = random_bic_for_code_multiple("PS", amount).unwrap();
+
+    // then
+    assert_eq!(bics.len(), amount as usize);
 }
 
 #[test]
-fn random_bic_for_code_multiple_returns_only_length_8_or_11_for_every_bic_country_when_called()
- {
-    // TODO: implement test
+fn random_bic_for_code_multiple_returns_only_length_8_or_11_for_every_bic_country_when_called() {
+    // given
+    let amount = LOOP_COUNT_RND_TEST as i32;
+
+    // when
+    let bics = random_bic_for_code_multiple("AA", amount).unwrap();
+
+    // then
+    for bic in bics {
+        let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
+        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+    }
 }
 
 #[test]
