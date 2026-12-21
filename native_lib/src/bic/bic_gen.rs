@@ -62,41 +62,183 @@ pub enum BicCountry {
     VaticanCity,
 }
 
-pub fn generate_random_bic(country: &BicCountry) -> Result<String, String> {
+/// Generates a random BIC (Business Identifier Code) for the given country.
+///
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
+/// characters can only be letters). Apart from that, the data is generated randomly, such that
+/// overlaps with real-world data is purely coincidental.
+///
+/// If you want to generate a BIC for a country that is not available in the [`BicCountry`] enum,
+/// you can use [`random_bic_for_code`]. However, if the country is available as part of the enum,
+/// we recommend using the enum to avoid typos.
+///
+/// # Error Results
+///
+/// Normally, the generator should not return errors. Errors would only occur in case there are any
+/// issues with the underlying random number generator. In these cases, we don't just panic to give
+/// users of this lib the choice of what to do in case of an error.
+///
+/// # Example
+///
+/// ```rust
+/// use test_data_kit::{random_bic, BicCountry};
+///
+/// let bic = random_bic(&BicCountry::Germany).unwrap();
+///
+/// let length_8_or_11 = bic.len() == 8 || bic.len() == 11;
+/// assert!(length_8_or_11);
+///
+/// let country_code: String = bic.chars().skip(4).take(2).collect();
+/// assert_eq!(country_code, "DE");
+/// ```
+pub fn random_bic(country: &BicCountry) -> Result<String, String> {
     // TODO: write tests
     let country_code = code_for_bic_country(country);
-    generate_random_bic_for_code(country_code)
+    random_bic_for_code(country_code)
 }
 
-pub fn generate_random_bic_multiple(
-    country: &BicCountry,
-    amount: i32,
-) -> Result<Vec<String>, String> {
+/// Generates the specified amount of BICs (Business Identifier Codes) for the given country.
+///
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
+/// characters can only be letters). Apart from that, the data is generated randomly, such that
+/// overlaps with real-world data is purely coincidental.
+///
+/// If you want to generate BICs for a country that is not available in the [`BicCountry`] enum,
+/// you can use [`random_bic_for_code_multiple`]. However, if the country is available as part of
+/// the enum, we recommend using the enum to avoid typos.
+///
+/// # Error Results
+///
+/// The specified amount of BICs is expected to be positive (i.e., `amount > 0`). If this is not the
+/// case, an error result is returned.
+///
+/// Apart from that, the generator should not return errors. Additional errors would only occur in
+/// case there are any issues with the underlying random number generator. In these cases, we don't
+/// just panic to give users of this lib the choice of what to do in case of an error.
+///
+/// # Example
+///
+/// ```rust
+/// use test_data_kit::{random_bic, BicCountry, random_bic_multiple};
+///
+/// let codes = random_bic_multiple(&BicCountry::France, 10).unwrap();
+///
+/// assert_eq!(codes.len(), 10);
+///
+/// for bic in codes {
+///     let country_code: String = bic.chars().skip(4).take(2).collect();
+///     assert_eq!(country_code, "FR");
+/// }
+/// ```
+pub fn random_bic_multiple(country: &BicCountry, amount: i32) -> Result<Vec<String>, String> {
     // TODO: write tests
+    // TODO: change amount to u32
     let country_code = code_for_bic_country(country);
-    generate_random_bic_for_code_multiple(country_code, amount)
+    random_bic_for_code_multiple(country_code, amount)
 }
 
-pub fn generate_random_bic_for_code(country_code: &str) -> Result<String, String> {
+/// Generates a random BIC (Business Identifier Code) for the given country code.
+///
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
+/// characters can only be letters). Apart from that, the data is generated randomly, such that
+/// overlaps with real-world data is purely coincidental.
+///
+/// If you want to generate a BIC for a country that is available in the [`BicCountry`] enum, you
+/// should use [`random_bic`] instead to avoid typos.
+///
+/// # Error Results
+///
+/// The country code is expected to be an upper-case ASCII two-letter input. If this is not the
+/// case, an error result is returned.
+///
+/// Apart from that, the generator should not return errors. Additional errors would only occur in
+/// case there are any issues with the underlying random number generator. In these cases, we don't
+/// just panic to give users of this lib the choice of what to do in case of an error.
+///
+/// # Example
+///
+/// ```rust
+/// use test_data_kit::{random_bic_for_code, BicCountry};
+///
+/// let country_code = "AB";
+/// let bic_result = random_bic_for_code(country_code);
+/// assert!(bic_result.is_ok());
+/// let bic = bic_result.unwrap();
+///
+/// let length_8_or_11 = bic.len() == 8 || bic.len() == 11;
+/// assert!(length_8_or_11);
+///
+/// let country_code: String = bic.chars().skip(4).take(2).collect();
+/// assert_eq!(country_code, country_code);
+///
+/// let invalid = random_bic_for_code("C");
+/// assert!(invalid.is_err());
+/// ```
+pub fn random_bic_for_code(country_code: &str) -> Result<String, String> {
     // TODO: write tests
+    validate_bic_country_code(country_code)?;
+
     let bank_code = random_bank_code()?;
     let location_code = random_location_code()?;
     let branch_code = random_branch_code()?;
+
     Ok(format!(
         "{bank_code}{country_code}{location_code}{branch_code}"
     ))
 }
 
-pub fn generate_random_bic_for_code_multiple(
+/// Generates the specified amound of random BICs (Business Identifier Codes) for the given country
+/// code.
+///
+/// BICs are generated such that they satisfy the official structure (e.g., the first four
+/// characters can only be letters). Apart from that, the data is generated randomly, such that
+/// overlaps with real-world data is purely coincidental.
+///
+/// If you want to generate a BIC for a country that is available in the [`BicCountry`] enum, you
+/// should use [`random_bic_multiple`] instead to avoid typos.
+///
+/// # Error Results
+///
+/// The country code is expected to be an upper-case ASCII two-letter input. If this is not the
+/// case, an error result is returned. Additionally, the specified amount of BICs is expected to be
+/// positive (i.e., `amount > 0`). If this is not the case, an error result is returned.
+///
+/// Apart from that, the generator should not return errors. Additional errors would only occur in
+/// case there are any issues with the underlying random number generator. In these cases, we don't
+/// just panic to give users of this lib the choice of what to do in case of an error.
+///
+/// # Example
+///
+/// ```rust
+/// use test_data_kit::{random_bic_for_code_multiple, BicCountry};
+///
+/// let country_code = "EF";
+/// let amount = 7;
+/// let bic_results = random_bic_for_code_multiple(country_code, amount).unwrap();
+///
+/// assert_eq!(bic_results.len(), amount as usize);
+///
+/// for bic in bic_results {
+///     let country_code: String = bic.chars().skip(4).take(2).collect();
+///     assert_eq!(country_code, country_code);
+/// }
+///
+/// let invalid = random_bic_for_code_multiple("A1", amount);
+/// assert!(invalid.is_err());
+/// ```
+pub fn random_bic_for_code_multiple(
     country_code: &str,
     amount: i32,
 ) -> Result<Vec<String>, String> {
     // TODO: write tests
-    let gen_fn = || generate_random_bic_for_code(country_code);
+    // TODO: change amount to u32
+    validate_bic_country_code(country_code)?;
+    let gen_fn = || random_bic_for_code(country_code);
     generate_multiple(&gen_fn, amount)
 }
 
-pub fn validate_bic_country_code(country_code: &str) -> Result<(), String> {
+fn validate_bic_country_code(country_code: &str) -> Result<(), String> {
+    // TODO: pub not needed?
     // TODO: write tests
     if country_code.len() != 2 {
         return Err(format!(

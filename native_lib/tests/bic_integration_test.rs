@@ -25,7 +25,11 @@ fn random_bic_returns_only_length_8_or_11_for_every_bic_country_when_called() {
 
         // then
         let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
-        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+        assert!(
+            has_length_8_or_11,
+            "BIC should have length 8 or 11 ({})",
+            bic
+        );
     }
 }
 
@@ -66,7 +70,11 @@ fn random_bic_multiple_returns_only_length_8_or_11_for_every_bic_country_when_ca
     // then
     for bic in bics {
         let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
-        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+        assert!(
+            has_length_8_or_11,
+            "BIC should have length 8 or 11 ({})",
+            bic
+        );
     }
 }
 
@@ -104,7 +112,11 @@ fn random_bic_for_code_returns_only_length_8_or_11_for_every_bic_country_when_ca
 
         // then
         let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
-        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+        assert!(
+            has_length_8_or_11,
+            "BIC should have length 8 or 11 ({})",
+            bic
+        );
     }
 }
 
@@ -159,7 +171,11 @@ fn random_bic_for_code_multiple_returns_only_length_8_or_11_for_every_bic_countr
     // then
     for bic in bics {
         let has_length_8_or_11 = bic.len() == 8 || bic.len() == 11;
-        assert!(has_length_8_or_11, "BIC should have length 8 or 11 ({})", bic);
+        assert!(
+            has_length_8_or_11,
+            "BIC should have length 8 or 11 ({})",
+            bic
+        );
     }
 }
 

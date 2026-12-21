@@ -34,8 +34,8 @@ where
 
 #[cfg(test)]
 mod tests {
-    use std::time::SystemTime;
     use super::*;
+    use std::time::SystemTime;
 
     #[test]
     fn assert_random_does_not_panic_when_parameter_has_different_outputs() {
