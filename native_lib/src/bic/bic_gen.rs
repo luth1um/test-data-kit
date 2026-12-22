@@ -1,8 +1,11 @@
 use crate::bic::bic_util::{random_bank_code, random_branch_code, random_location_code};
 use crate::util::country_info::CountryInformation;
 use crate::util::generator_util::generate_multiple;
+#[cfg(test)]
+use strum_macros::EnumIter;
 
 /// Represents all countries for which BIC generation is implemented.
+#[cfg_attr(test, derive(EnumIter, Debug, Eq, Hash, PartialEq))]
 pub enum BicCountry {
     /// BIC country input for Andorra.
     Andorra,
@@ -132,7 +135,7 @@ pub fn random_bic(country: &BicCountry) -> Result<String, String> {
 /// }
 /// ```
 pub fn random_bic_multiple(country: &BicCountry, amount: i32) -> Result<Vec<String>, String> {
-    // TODO: change amount to u32
+    // TODO: change amount to u32 (requires non-negative check in wasm lib)
     let country_code = code_for_bic_country(country);
     random_bic_for_code_multiple(country_code, amount)
 }
@@ -229,7 +232,7 @@ pub fn random_bic_for_code_multiple(
     country_code: &str,
     amount: i32,
 ) -> Result<Vec<String>, String> {
-    // TODO: change amount to u32
+    // TODO: change amount to u32 (requires non-negative check in wasm lib)
     validate_bic_country_code(country_code)?;
     let gen_fn = || random_bic_for_code(country_code);
     generate_multiple(&gen_fn, amount)
@@ -291,10 +294,21 @@ fn code_for_bic_country(country: &BicCountry) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_util::random_test_util::{DEFAULT_MIN_UNIQUE_RATIO, assert_random_result};
+    use crate::test_util::random_test_util::{
+        DEFAULT_MIN_UNIQUE_RATIO, LOOP_COUNT_RND_TEST, assert_random_content, assert_random_result,
+    };
+    use crate::test_util::string_test_util::assert_string_contains_only;
+    use crate::util::random_util::{
+        ALL_DIGITS_ALL_LETTERS, ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O,
+        ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS, ALL_LETTERS,
+    };
+    use std::collections::HashMap;
+    use std::iter::repeat_with;
+    use strum::IntoEnumIterator;
 
     #[test]
     fn random_bic_has_random_output_when_called() {
+        // when / then
         assert_random_result(
             &(|| random_bic(&BicCountry::Liechtenstein)),
             DEFAULT_MIN_UNIQUE_RATIO,
@@ -303,126 +317,356 @@ mod tests {
 
     #[test]
     fn random_bic_sometimes_returns_length_8_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_8 = repeat_with(|| random_bic(&BicCountry::Austria).unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .any(|bic| bic.len() == 8);
+
+        assert!(has_length_8);
     }
 
     #[test]
     fn random_bic_sometimes_returns_length_11_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_11 = repeat_with(|| random_bic(&BicCountry::Germany).unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .any(|bic| bic.len() == 11);
+
+        assert!(has_length_11);
     }
 
     #[test]
     fn random_bic_starts_with_a_bank_code_when_called() {
-        // TODO: implement test (first 4 chars are correct)
+        // when
+        let bank_codes: Vec<String> = repeat_with(|| random_bic(&BicCountry::Lithuania).unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .map(|bic| bic.chars().take(4).collect())
+            .collect();
+
+        // then
+        for bank_code in bank_codes {
+            assert_string_contains_only(&bank_code, ALL_LETTERS);
+        }
     }
 
     #[test]
     fn random_bic_contains_location_code_when_called() {
-        // TODO: implement test (check for exact chars for input country)
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let bic = random_bic(&BicCountry::Poland).unwrap();
+            let loc_first = bic.chars().nth(6).unwrap().to_string();
+            let loc_second = bic.chars().nth(7).unwrap().to_string();
+
+            // then
+            assert_string_contains_only(&loc_first, ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS);
+            assert_string_contains_only(&loc_second, ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O);
+        }
     }
 
     #[test]
     fn random_bic_ends_with_optional_branch_code_when_called() {
-        // TODO: implement test
+        // when
+        let branch_codes: Vec<String> = repeat_with(|| random_bic(&BicCountry::Poland).unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .filter(|bic| bic.len() == 11)
+            .map(|bic| bic.chars().skip(8).collect())
+            .collect();
+
+        // then
+        assert!(!branch_codes.is_empty());
+
+        for branch_code in branch_codes {
+            assert_string_contains_only(&branch_code, ALL_DIGITS_ALL_LETTERS);
+        }
     }
 
     #[test]
-    fn random_bic_has_correct_location_code_for_every_bic_country() {
-        // TODO: implement test
+    fn random_bic_has_correct_country_code_for_every_bic_country() {
+        // given
+        let expected_country_codes = HashMap::from([
+            (BicCountry::Andorra, "AD"),
+            (BicCountry::Austria, "AT"),
+            (BicCountry::Belgium, "BE"),
+            (BicCountry::Bulgaria, "BG"),
+            (BicCountry::Croatia, "HR"),
+            (BicCountry::Cyprus, "CY"),
+            (BicCountry::France, "FR"),
+            (BicCountry::Germany, "DE"),
+            (BicCountry::Greece, "GR"),
+            (BicCountry::Iceland, "IS"),
+            (BicCountry::Ireland, "IE"),
+            (BicCountry::Italy, "IT"),
+            (BicCountry::Latvia, "LV"),
+            (BicCountry::Liechtenstein, "LI"),
+            (BicCountry::Lithuania, "LT"),
+            (BicCountry::Luxembourg, "LU"),
+            (BicCountry::Malta, "MT"),
+            (BicCountry::Moldova, "MD"),
+            (BicCountry::Monaco, "MC"),
+            (BicCountry::Netherlands, "NL"),
+            (BicCountry::Norway, "NO"),
+            (BicCountry::Poland, "PL"),
+            (BicCountry::Romania, "RO"),
+            (BicCountry::Russia, "RU"),
+            (BicCountry::SanMarino, "SM"),
+            (BicCountry::Spain, "ES"),
+            (BicCountry::Switzerland, "CH"),
+            (BicCountry::VaticanCity, "VA"),
+        ]);
+
+        for country in BicCountry::iter() {
+            let expected_option = expected_country_codes.get(&country);
+            assert!(
+                expected_option.is_some(),
+                "{:?} should be in vec of expected codes",
+                country
+            );
+            let expected = *expected_option.unwrap();
+
+            // when
+            let bic = random_bic(&country).unwrap();
+            let actual: String = bic.chars().skip(4).take(2).collect();
+
+            // then
+            assert_eq!(
+                actual, expected,
+                "Expected '{}' for {:?}, but got {}",
+                expected, country, actual
+            );
+        }
     }
 
     #[test]
     fn random_bic_multiple_has_random_output_when_called() {
-        // TODO: implement test
+        // when
+        let bics = random_bic_multiple(&BicCountry::Bulgaria, LOOP_COUNT_RND_TEST as i32).unwrap();
+
+        // then
+        assert_random_content(&bics, DEFAULT_MIN_UNIQUE_RATIO);
     }
 
     #[test]
     fn random_bic_multiple_sometimes_returns_length_8_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_8 = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as i32)
+            .unwrap()
+            .iter()
+            .any(|bic| bic.len() == 8);
+
+        assert!(has_length_8);
     }
 
     #[test]
     fn random_bic_multiple_sometimes_returns_length_11_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_11 = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as i32)
+            .unwrap()
+            .iter()
+            .any(|bic| bic.len() == 11);
+
+        assert!(has_length_11);
     }
 
     #[test]
     fn random_bic_multiple_starts_with_a_bank_code_when_called() {
-        // TODO: implement test (first 4 chars are correct)
+        // when
+        let bank_codes: Vec<String> =
+            random_bic_multiple(&BicCountry::Luxembourg, LOOP_COUNT_RND_TEST as i32)
+                .unwrap()
+                .iter()
+                .map(|bic| bic.chars().take(4).collect())
+                .collect();
+
+        // then
+        for bank_code in bank_codes {
+            assert_string_contains_only(&bank_code, ALL_LETTERS);
+        }
     }
 
     #[test]
     fn random_bic_multiple_contains_location_code_when_called() {
-        // TODO: implement test (check for exact chars for input country)
+        // when
+        let bics = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as i32).unwrap();
+
+        // then
+        for bic in bics {
+            let loc_first = bic.chars().nth(6).unwrap().to_string();
+            let loc_second = bic.chars().nth(7).unwrap().to_string();
+
+            assert_string_contains_only(&loc_first, ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS);
+            assert_string_contains_only(&loc_second, ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O);
+        }
     }
 
     #[test]
     fn random_bic_multiple_ends_with_optional_branch_code_when_called() {
-        // TODO: implement test
-    }
+        // when
+        let branch_codes: Vec<String> =
+            random_bic_multiple(&BicCountry::Malta, LOOP_COUNT_RND_TEST as i32)
+                .unwrap()
+                .iter()
+                .filter(|bic| bic.len() == 11)
+                .map(|bic| bic.chars().skip(8).collect())
+                .collect();
 
-    #[test]
-    fn random_bic_multiple_has_correct_location_code_for_every_bic_country() {
-        // TODO: implement test
+        // then
+        assert!(!branch_codes.is_empty());
+
+        for branch_code in branch_codes {
+            assert_string_contains_only(&branch_code, ALL_DIGITS_ALL_LETTERS);
+        }
     }
 
     #[test]
     fn random_bic_for_code_has_random_output_when_called() {
-        // TODO: implement test
+        // when / then
+        assert_random_result(&(|| random_bic_for_code("AB")), DEFAULT_MIN_UNIQUE_RATIO);
     }
 
     #[test]
     fn random_bic_for_code_sometimes_returns_length_8_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_8 = repeat_with(|| random_bic_for_code("CD").unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .any(|bic| bic.len() == 8);
+
+        assert!(has_length_8);
     }
 
     #[test]
     fn random_bic_for_code_sometimes_returns_length_11_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_11 = repeat_with(|| random_bic_for_code("EF").unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .any(|bic| bic.len() == 11);
+
+        assert!(has_length_11);
     }
 
     #[test]
     fn random_bic_for_code_starts_with_a_bank_code_when_called() {
-        // TODO: implement test (first 4 chars are correct)
+        // when
+        let bank_codes: Vec<String> = repeat_with(|| random_bic_for_code("GH").unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .map(|bic| bic.chars().take(4).collect())
+            .collect();
+
+        // then
+        for bank_code in bank_codes {
+            assert_string_contains_only(&bank_code, ALL_LETTERS);
+        }
     }
 
     #[test]
     fn random_bic_for_code_contains_location_code_when_called() {
-        // TODO: implement test (check for exact chars for input country)
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let bic = random_bic_for_code("IJ").unwrap();
+            let loc_first = bic.chars().nth(6).unwrap().to_string();
+            let loc_second = bic.chars().nth(7).unwrap().to_string();
+
+            // then
+            assert_string_contains_only(&loc_first, ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS);
+            assert_string_contains_only(&loc_second, ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O);
+        }
     }
 
     #[test]
     fn random_bic_for_code_ends_with_optional_branch_code_when_called() {
-        // TODO: implement test
+        // when
+        let branch_codes: Vec<String> = repeat_with(|| random_bic_for_code("KL").unwrap())
+            .take(LOOP_COUNT_RND_TEST)
+            .filter(|bic| bic.len() == 11)
+            .map(|bic| bic.chars().skip(8).collect())
+            .collect();
+
+        // then
+        assert!(!branch_codes.is_empty());
+
+        for branch_code in branch_codes {
+            assert_string_contains_only(&branch_code, ALL_DIGITS_ALL_LETTERS);
+        }
     }
 
     #[test]
     fn random_bic_for_code_multiple_has_random_output_when_called() {
-        // TODO: implement test
+        // when
+        let bics = random_bic_for_code_multiple("MN", LOOP_COUNT_RND_TEST as i32).unwrap();
+
+        // then
+        assert_random_content(&bics, DEFAULT_MIN_UNIQUE_RATIO);
     }
 
     #[test]
     fn random_bic_for_code_multiple_sometimes_returns_length_8_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_8 = random_bic_for_code_multiple("OP", LOOP_COUNT_RND_TEST as i32)
+            .unwrap()
+            .iter()
+            .any(|bic| bic.len() == 8);
+
+        assert!(has_length_8);
     }
 
     #[test]
     fn random_bic_for_code_multiple_sometimes_returns_length_11_when_called() {
-        // TODO: implement test
+        // when / then
+        let has_length_11 = random_bic_for_code_multiple("QR", LOOP_COUNT_RND_TEST as i32)
+            .unwrap()
+            .iter()
+            .any(|bic| bic.len() == 11);
+
+        assert!(has_length_11);
     }
 
     #[test]
     fn random_bic_for_code_multiple_starts_with_a_bank_code_when_called() {
-        // TODO: implement test (first 4 chars are correct)
+        // when
+        let bank_codes: Vec<String> =
+            random_bic_for_code_multiple("ST", LOOP_COUNT_RND_TEST as i32)
+                .unwrap()
+                .iter()
+                .map(|bic| bic.chars().take(4).collect())
+                .collect();
+
+        // then
+        for bank_code in bank_codes {
+            assert_string_contains_only(&bank_code, ALL_LETTERS);
+        }
     }
 
     #[test]
     fn random_bic_for_code_multiple_contains_location_code_when_called() {
-        // TODO: implement test (check for exact chars for input country)
+        // when
+        random_bic_for_code_multiple("UV", LOOP_COUNT_RND_TEST as i32)
+            .unwrap()
+            .iter()
+            .for_each(|bic| {
+                let loc_first = bic.chars().nth(6).unwrap().to_string();
+                let loc_second = bic.chars().nth(7).unwrap().to_string();
+
+                // then
+                assert_string_contains_only(&loc_first, ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS);
+                assert_string_contains_only(&loc_second, ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O);
+            });
     }
 
     #[test]
     fn random_bic_for_code_multiple_ends_with_optional_branch_code_when_called() {
-        // TODO: implement test
+        // when
+        let branch_codes: Vec<String> =
+            random_bic_for_code_multiple("WX", LOOP_COUNT_RND_TEST as i32)
+                .unwrap()
+                .iter()
+                .filter(|bic| bic.len() == 11)
+                .map(|bic| bic.chars().skip(8).collect())
+                .collect();
+
+        // then
+        assert!(!branch_codes.is_empty());
+
+        for branch_code in branch_codes {
+            assert_string_contains_only(&branch_code, ALL_DIGITS_ALL_LETTERS);
+        }
     }
 }

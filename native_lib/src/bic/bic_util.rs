@@ -89,7 +89,7 @@ mod tests {
         for _ in 0..LOOP_COUNT_RND_TEST {
             // when
             let location_code = random_location_code().unwrap();
-            let first = location_code.chars().nth(0).unwrap().to_string();
+            let first = location_code.chars().next().unwrap().to_string();
 
             // then
             assert_string_contains_only(&first, ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS);
@@ -120,7 +120,7 @@ mod tests {
 
         // when
         for _ in 0..LOOP_COUNT_RND_TEST {
-            if random_branch_code().unwrap().len() == 0 {
+            if random_branch_code().unwrap().is_empty() {
                 zero_count += 1;
             }
         }
@@ -152,7 +152,7 @@ mod tests {
             let branch_code = random_branch_code().unwrap();
 
             // then
-            let has_length_0_or_3 = branch_code.len() == 0 || branch_code.len() == 3;
+            let has_length_0_or_3 = branch_code.is_empty() || branch_code.len() == 3;
             assert!(
                 has_length_0_or_3,
                 "Expected branch code to have length 0 or 3 (found '{}')",
@@ -186,7 +186,7 @@ mod tests {
             .collect();
 
         // then
-        assert!(x_starts.len() > 0);
+        assert!(!x_starts.is_empty());
 
         for branch_code in x_starts {
             assert_eq!(branch_code, "XXX");

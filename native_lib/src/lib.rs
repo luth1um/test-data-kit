@@ -74,6 +74,6 @@ pub fn random_iban(country: &IbanCountry) -> Result<String, String> {
 /// ```
 pub fn random_iban_multiple(country: &IbanCountry, amount: i32) -> Result<Vec<String>, String> {
     // TODO: add integration tests for Rust lib
-    // TODO: change amount to u32
+    // TODO: change amount to u32 (requires non-negative check in wasm lib)
     generate_random_iban_multiple(country, amount)
 }
