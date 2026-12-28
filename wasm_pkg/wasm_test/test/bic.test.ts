@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BicCountry } from "../../pkg";
+import { BicCountry, randomBic, randomBicMultiple } from "../../pkg";
 
 const SUPPORTED_BIC_COUNTRIES = Object.values(BicCountry).filter(
   (value): value is BicCountry => typeof value === "number",
@@ -12,25 +12,55 @@ describe("The BIC generator for BicCountries", () => {
     expect(SUPPORTED_BIC_COUNTRIES).toHaveLength(37);
   });
 
-  it("should throw an error when the specified amount is non-positive", () => {
-    // TODO: implement (test 0 and -1)
+  it.each([-1, 0])("should throw an error when the specified amount is non-positive (%s)", (amount) => {
+    // when / then
+    expect(() => randomBicMultiple(BicCountry.BELGIUM, amount)).toThrow("Amount must be greater than 0");
   });
 
   for (const country of SUPPORTED_BIC_COUNTRIES) {
     it(`should generate a BIC when the selected country is ${BicCountry[country]}`, () => {
-      // TODO: implement
+      // when
+      const bic = randomBic(country);
+
+      // then
+      const hasLength8Or11 = bic.length === 8 || bic.length === 11;
+      expect(hasLength8Or11, `${bic} should have length 8 or 11`).toBe(true);
     });
 
     it(`should generate random values when the selected country is ${BicCountry[country]}`, () => {
-      // TODO: implement
+      // when
+      const result1 = randomBic(country);
+      const result2 = randomBic(country);
+
+      // then
+      expect(result1).not.toEqual(result2);
     });
 
     it(`should generate a BIC array when the selected country is ${BicCountry[country]}`, () => {
-      // TODO: implement
+      // given
+      const amount = 5;
+
+      // when
+      const results = randomBicMultiple(country, amount);
+
+      // then
+      expect(results).toHaveLength(amount);
+      results.forEach((bic) => {
+        const hasLength8Or11 = bic.length === 8 || bic.length === 11;
+        expect(hasLength8Or11, `${bic} should have length 8 or 11`).toBe(true);
+      });
     });
 
     it(`should generate a BIC array with random values when the selected country is ${BicCountry[country]}`, () => {
-      // TODO: implement
+      // given
+      const amount = 2;
+
+      // when
+      const results = randomBicMultiple(country, amount);
+
+      // then
+      expect(results).toHaveLength(amount);
+      expect(results[0]).not.toEqual(results[1]);
     });
   }
 });

@@ -3,6 +3,7 @@ use strum_macros::EnumIter;
 use test_data_kit::{
     BicCountry, random_bic, random_bic_for_code, random_bic_for_code_multiple, random_bic_multiple,
 };
+use wasm_bindgen::JsError;
 use wasm_bindgen::prelude::wasm_bindgen;
 
 #[wasm_bindgen(js_name = BicCountry)]
@@ -67,11 +68,8 @@ pub enum JsBicCountry {
 #[wasm_bindgen(js_name = randomBic, return_description = "a random BIC for the specified country")]
 pub fn random_bic_wasm(
     #[wasm_bindgen(param_description = "the country for which the BIC will be generated")] country: JsBicCountry,
-) -> String {
-    match random_bic(&country.to_tdk_bic_country()) {
-        Ok(bic) => bic,
-        Err(msg) => wasm_bindgen::throw_str(&msg),
-    }
+) -> Result<String, JsError> {
+    random_bic(&country.to_tdk_bic_country()).map_err(|e: String| JsError::new(&e))
 }
 
 /// Generates the specified amount of BICs (Business Identifier Codes) for the given country.
@@ -93,11 +91,8 @@ pub fn random_bic_wasm(
 pub fn random_bic_multiple_wasm(
     #[wasm_bindgen(param_description = "the country for which the BICs will be generated")] country: JsBicCountry,
     #[wasm_bindgen(param_description = "amount of BICs that will be generated")] amount: i32,
-) -> Vec<String> {
-    match random_bic_multiple(&country.to_tdk_bic_country(), amount) {
-        Ok(bics) => bics,
-        Err(msg) => wasm_bindgen::throw_str(&msg),
-    }
+) -> Result<Vec<String>, JsError> {
+    random_bic_multiple(&country.to_tdk_bic_country(), amount).map_err(|e: String| JsError::new(&e))
 }
 
 /// Generates a random BIC (Business Identifier Code) for the given country code.
@@ -118,11 +113,8 @@ pub fn random_bic_multiple_wasm(
 pub fn random_bic_for_code_wasm(
     #[wasm_bindgen(js_name = countryCode, param_description = "the country code for which the BIC will be generated")]
     country_code: &str,
-) -> String {
-    match random_bic_for_code(country_code) {
-        Ok(bic) => bic,
-        Err(msg) => wasm_bindgen::throw_str(&msg),
-    }
+) -> Result<String, JsError> {
+    random_bic_for_code(country_code).map_err(|e: String| JsError::new(&e))
 }
 
 /// Generates the specified amound of random BICs (Business Identifier Codes) for the given country
@@ -145,11 +137,8 @@ pub fn random_bic_for_code_multiple_wasm(
     #[wasm_bindgen(js_name = countryCode, param_description = "the country code for which the BICs will be generated")]
     country_code: &str,
     #[wasm_bindgen(param_description = "amount of BICs that will be generated")] amount: i32,
-) -> Vec<String> {
-    match random_bic_for_code_multiple(country_code, amount) {
-        Ok(bics) => bics,
-        Err(msg) => wasm_bindgen::throw_str(&msg),
-    }
+) -> Result<Vec<String>, JsError> {
+    random_bic_for_code_multiple(country_code, amount).map_err(|e: String| JsError::new(&e))
 }
 
 impl JsBicCountry {
