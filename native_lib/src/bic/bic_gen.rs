@@ -19,12 +19,22 @@ pub enum BicCountry {
     Croatia,
     /// BIC country input for Cyprus.
     Cyprus,
+    /// BIC country input for the Czech Republic.
+    CzechRepublic,
+    /// BIC country input for Denmark.
+    Denmark,
+    /// BIC country input for Estonia.
+    Estonia,
+    /// BIC country input for Finland.
+    Finland,
     /// BIC country input for France.
     France,
     /// BIC country input for Germany.
     Germany,
     /// BIC country input for Greece.
     Greece,
+    /// BIC country input for Hungary.
+    Hungary,
     /// BIC country input for Iceland.
     Iceland,
     /// BIC country input for Ireland.
@@ -51,21 +61,27 @@ pub enum BicCountry {
     Norway,
     /// BIC country input for Poland.
     Poland,
+    /// BIC country input for Portugal.
+    Portugal,
     /// BIC country input for Romania.
     Romania,
     /// BIC country input for Russia.
     Russia,
     /// BIC country input for San Marino.
     SanMarino,
+    /// BIC country input for Slovakia.
+    Slovakia,
     /// BIC country input for Spain.
     Spain,
+    /// BIC country input for Sweden.
+    Sweden,
     /// BIC country input for Switzerland.
     Switzerland,
+    /// BIC country input for the United Kingdom of Great Britain and Northern Ireland.
+    UnitedKingdom,
     /// BIC country input for Vatican City.
     VaticanCity,
 }
-
-// TODO: add more BIC countries
 
 /// Generates a random BIC (Business Identifier Code) for the given country.
 ///
@@ -266,9 +282,14 @@ fn code_for_bic_country(country: &BicCountry) -> &str {
         BicCountry::Bulgaria => CountryInformation::Bulgaria.iso_3166_1_alpha_2(),
         BicCountry::Croatia => CountryInformation::Croatia.iso_3166_1_alpha_2(),
         BicCountry::Cyprus => CountryInformation::Cyprus.iso_3166_1_alpha_2(),
+        BicCountry::CzechRepublic => CountryInformation::CzechRepublic.iso_3166_1_alpha_2(),
+        BicCountry::Denmark => CountryInformation::Denmark.iso_3166_1_alpha_2(),
+        BicCountry::Estonia => CountryInformation::Estonia.iso_3166_1_alpha_2(),
+        BicCountry::Finland => CountryInformation::Finland.iso_3166_1_alpha_2(),
         BicCountry::France => CountryInformation::France.iso_3166_1_alpha_2(),
         BicCountry::Germany => CountryInformation::Germany.iso_3166_1_alpha_2(),
         BicCountry::Greece => CountryInformation::Greece.iso_3166_1_alpha_2(),
+        BicCountry::Hungary => CountryInformation::Hungary.iso_3166_1_alpha_2(),
         BicCountry::Iceland => CountryInformation::Iceland.iso_3166_1_alpha_2(),
         BicCountry::Ireland => CountryInformation::Ireland.iso_3166_1_alpha_2(),
         BicCountry::Italy => CountryInformation::Italy.iso_3166_1_alpha_2(),
@@ -282,11 +303,15 @@ fn code_for_bic_country(country: &BicCountry) -> &str {
         BicCountry::Netherlands => CountryInformation::Netherlands.iso_3166_1_alpha_2(),
         BicCountry::Norway => CountryInformation::Norway.iso_3166_1_alpha_2(),
         BicCountry::Poland => CountryInformation::Poland.iso_3166_1_alpha_2(),
+        BicCountry::Portugal => CountryInformation::Portugal.iso_3166_1_alpha_2(),
         BicCountry::Romania => CountryInformation::Romania.iso_3166_1_alpha_2(),
         BicCountry::Russia => CountryInformation::Russia.iso_3166_1_alpha_2(),
         BicCountry::SanMarino => CountryInformation::SanMarino.iso_3166_1_alpha_2(),
+        BicCountry::Slovakia => CountryInformation::Slovakia.iso_3166_1_alpha_2(),
         BicCountry::Spain => CountryInformation::Spain.iso_3166_1_alpha_2(),
+        BicCountry::Sweden => CountryInformation::Sweden.iso_3166_1_alpha_2(),
         BicCountry::Switzerland => CountryInformation::Switzerland.iso_3166_1_alpha_2(),
+        BicCountry::UnitedKingdom => CountryInformation::UnitedKingdom.iso_3166_1_alpha_2(),
         BicCountry::VaticanCity => CountryInformation::VaticanCity.iso_3166_1_alpha_2(),
     }
 }
@@ -390,9 +415,14 @@ mod tests {
             (BicCountry::Bulgaria, "BG"),
             (BicCountry::Croatia, "HR"),
             (BicCountry::Cyprus, "CY"),
+            (BicCountry::CzechRepublic, "CZ"),
+            (BicCountry::Denmark, "DK"),
+            (BicCountry::Estonia, "EE"),
+            (BicCountry::Finland, "FI"),
             (BicCountry::France, "FR"),
             (BicCountry::Germany, "DE"),
             (BicCountry::Greece, "GR"),
+            (BicCountry::Hungary, "HU"),
             (BicCountry::Iceland, "IS"),
             (BicCountry::Ireland, "IE"),
             (BicCountry::Italy, "IT"),
@@ -406,11 +436,15 @@ mod tests {
             (BicCountry::Netherlands, "NL"),
             (BicCountry::Norway, "NO"),
             (BicCountry::Poland, "PL"),
+            (BicCountry::Portugal, "PT"),
             (BicCountry::Romania, "RO"),
             (BicCountry::Russia, "RU"),
             (BicCountry::SanMarino, "SM"),
+            (BicCountry::Slovakia, "SK"),
             (BicCountry::Spain, "ES"),
+            (BicCountry::Sweden, "SE"),
             (BicCountry::Switzerland, "CH"),
+            (BicCountry::UnitedKingdom, "GB"),
             (BicCountry::VaticanCity, "VA"),
         ]);
 
