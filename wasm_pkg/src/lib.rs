@@ -17,6 +17,7 @@ use wasm_bindgen::prelude::wasm_bindgen;
 #[wasm_bindgen(js_name = randomIban)]
 pub fn random_iban_wasm(country: JsIbanCountry) -> String {
     // TODO: move to iban_util?
+    // TODO: update docs to match style of docs for BIC generators
     match random_iban(&country.to_tdk_iban_country()) {
         Ok(iban) => iban,
         Err(msg) => wasm_bindgen::throw_str(&msg),
@@ -36,6 +37,7 @@ pub fn random_iban_wasm(country: JsIbanCountry) -> String {
 #[wasm_bindgen(js_name = randomIbanMultiple)]
 pub fn random_iban_multiple_wasm(country: JsIbanCountry, amount: i32) -> Vec<String> {
     // TODO: move to iban_util?
+    // TODO: update docs to match style of docs for BIC generators
     match random_iban_multiple(&country.to_tdk_iban_country(), amount) {
         Ok(iban) => iban,
         Err(msg) => wasm_bindgen::throw_str(&msg),

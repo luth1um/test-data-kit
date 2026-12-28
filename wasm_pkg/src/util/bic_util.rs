@@ -59,16 +59,15 @@ pub enum JsBicCountry {
 /// can use `randomBicForCode`. However, if the country is available as part of the enum, we
 /// recommend using the enum to avoid typos.
 ///
-/// @param country the country for which the BIC will be generated
-/// @returns a random BIC for the specified country
-/// @throws {Error} if the generator encounters an unexpected internal issue
-///
 /// @example
 /// const bic = randomBic(BicCountry.NETHERLANDS);
 /// console.log(bic); // e.g., 'WGUVNLE3R92'
-#[wasm_bindgen(js_name = randomBic)]
-pub fn random_bic_wasm(country: JsBicCountry) -> String {
-    // TODO: add tests
+///
+/// @throws {Error} if the generator encounters an unexpected internal issue
+#[wasm_bindgen(js_name = randomBic, return_description = "a random BIC for the specified country")]
+pub fn random_bic_wasm(
+    #[wasm_bindgen(param_description = "the country for which the BIC will be generated")] country: JsBicCountry,
+) -> String {
     match random_bic(&country.to_tdk_bic_country()) {
         Ok(bic) => bic,
         Err(msg) => wasm_bindgen::throw_str(&msg),
@@ -85,16 +84,16 @@ pub fn random_bic_wasm(country: JsBicCountry) -> String {
 /// you can use `randomBicForCodeMultiple`. However, if the country is available as part of the
 /// enum, we recommend using the enum to avoid typos.
 ///
-/// @param country the country for which the BICs will be generated
-/// @returns an array of random BICs for the specified country
-/// @throws {Error} if `amount` is non-positive or the generator encounters an unexpected internal issue
-///
 /// @example
 /// const bics = randomBicMultiple(BicCountry.NETHERLANDS, 2);
 /// console.log(bics); // e.g., ['VKRONLEW1XT','RFGHNLKXUGP']
-#[wasm_bindgen(js_name = randomBicMultiple)]
-pub fn random_bic_multiple_wasm(country: JsBicCountry, amount: i32) -> Vec<String> {
-    // TODO: add tests
+///
+/// @throws {Error} if `amount` is non-positive or the generator encounters an unexpected internal issue
+#[wasm_bindgen(js_name = randomBicMultiple, return_description = "an array of random BICs for the specified country")]
+pub fn random_bic_multiple_wasm(
+    #[wasm_bindgen(param_description = "the country for which the BICs will be generated")] country: JsBicCountry,
+    #[wasm_bindgen(param_description = "amount of BICs that will be generated")] amount: i32,
+) -> Vec<String> {
     match random_bic_multiple(&country.to_tdk_bic_country(), amount) {
         Ok(bics) => bics,
         Err(msg) => wasm_bindgen::throw_str(&msg),
@@ -110,18 +109,16 @@ pub fn random_bic_multiple_wasm(country: JsBicCountry, amount: i32) -> Vec<Strin
 /// If you want to generate a BIC for a country that is available in the `BicCountry` enum, you
 /// should use `randomBic` instead to avoid typos.
 ///
-/// @param countryCode the country code for which the BIC will be generated
-/// @returns a random BIC for the specified country code
-/// @throws {Error} if `countryCode` is not a two-letter upper-case ASCII input or the generator encounters an unexpected internal issue
-///
 /// @example
 /// const bic = randomBic("AB");
 /// console.log(bic); // e.g., 'JVGQAB96CFC'
-#[wasm_bindgen(js_name = randomBicForCode)]
+///
+/// @throws {Error} if `countryCode` is not a two-letter upper-case ASCII input or the generator encounters an unexpected internal issue
+#[wasm_bindgen(js_name = randomBicForCode, return_description = "a random BIC for the specified country code")]
 pub fn random_bic_for_code_wasm(
-    #[wasm_bindgen(js_name = countryCode)] country_code: &str,
+    #[wasm_bindgen(js_name = countryCode, param_description = "the country code for which the BIC will be generated")]
+    country_code: &str,
 ) -> String {
-    // TODO: add tests
     match random_bic_for_code(country_code) {
         Ok(bic) => bic,
         Err(msg) => wasm_bindgen::throw_str(&msg),
@@ -138,19 +135,17 @@ pub fn random_bic_for_code_wasm(
 /// If you want to generate a BIC for a country that is available in the `BicCountry` enum, you
 /// should use `randomBicMultiple` instead to avoid typos.
 ///
-/// @param countryCode the country code for which the BICs will be generated
-/// @returns an array of random BICs for the specified country code
-/// @throws {Error} if `countryCode` is not a two-letter upper-case ASCII input, `amount` is non-positive, or the generator encounters an unexpected internal issue
-///
 /// @example
 /// const bics = randomBicMultiple("XY", 2);
 /// console.log(bics); // e.g., ['NRIJXY9WWJI','XUDGXYX49OC']
-#[wasm_bindgen(js_name = randomBicForCodeMultiple)]
+///
+/// @throws {Error} if `countryCode` is not a two-letter upper-case ASCII input, `amount` is non-positive, or the generator encounters an unexpected internal issue
+#[wasm_bindgen(js_name = randomBicForCodeMultiple, return_description = "an array of random BICs for the specified country code")]
 pub fn random_bic_for_code_multiple_wasm(
-    #[wasm_bindgen(js_name = countryCode)] country_code: &str,
-    amount: i32,
+    #[wasm_bindgen(js_name = countryCode, param_description = "the country code for which the BICs will be generated")]
+    country_code: &str,
+    #[wasm_bindgen(param_description = "amount of BICs that will be generated")] amount: i32,
 ) -> Vec<String> {
-    // TODO: add tests
     match random_bic_for_code_multiple(country_code, amount) {
         Ok(bics) => bics,
         Err(msg) => wasm_bindgen::throw_str(&msg),
