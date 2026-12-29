@@ -1,11 +1,11 @@
 #[cfg(test)]
 use strum_macros::EnumIter;
-use test_data_kit::IbanCountry;
-use wasm_bindgen::prelude::*;
+use test_data_kit::{IbanCountry, random_iban, random_iban_multiple};
+use wasm_bindgen::JsError;
+use wasm_bindgen::prelude::wasm_bindgen;
 
 #[wasm_bindgen(js_name = IbanCountry)]
-#[cfg_attr(test, derive(EnumIter, Debug))]
-#[derive(PartialEq)] // TODO: do I really need this outside of tests?
+#[cfg_attr(test, derive(EnumIter, Debug, PartialEq))]
 #[allow(non_camel_case_types)] // use UPPER_CASE as this is exported to JavaScript
 #[allow(clippy::upper_case_acronyms)] // use UPPER_CASE as this is exported to JavaScript
 pub enum JsIbanCountry {
@@ -20,8 +20,39 @@ pub enum JsIbanCountry {
     LATVIA,
 }
 
+/// Generates a random IBAN satisfying checksum constraints for the specified country.
+///
+/// @example
+/// const iban = randomIban(IbanCountry.GERMANY);
+/// console.log(iban); // e.g., 'DE41576764994824777093'
+///
+/// @throws {Error} if the generator encounters an unexpected internal issue
+#[wasm_bindgen(js_name = randomIban, return_description = "a random IBAN for the specified country")]
+pub fn random_iban_wasm(
+    #[wasm_bindgen(param_description = "the country for which the IBAN will be generated")] country: JsIbanCountry,
+) -> Result<String, JsError> {
+    random_iban(&country.to_tdk_iban_country()).map_err(|e: String| JsError::new(&e))
+}
+
+/// Generates an array of random IBANs satisfying checksum constraints for the specified country.
+///
+/// @example
+/// const iban = randomIbanMultiple(IbanCountry.GERMANY, 2);
+/// console.log(iban); // e.g., ['DE41576764994824777093','DE08941079280613511981']
+///
+/// @throws {Error} if `amount` is non-positive or the generator encounters an unexpected internal issue
+#[wasm_bindgen(js_name = randomIbanMultiple, return_description = "an array of random IBANs for the specified country")]
+pub fn random_iban_multiple_wasm(
+    #[wasm_bindgen(param_description = "the country for which the IBANs will be generated")]
+    country: JsIbanCountry,
+    #[wasm_bindgen(param_description = "the amount of IBANs that will be generated")] amount: i32,
+) -> Result<Vec<String>, JsError> {
+    random_iban_multiple(&country.to_tdk_iban_country(), amount)
+        .map_err(|e: String| JsError::new(&e))
+}
+
 impl JsIbanCountry {
-    pub fn to_tdk_iban_country(&self) -> IbanCountry {
+    fn to_tdk_iban_country(&self) -> IbanCountry {
         match self {
             Self::ANDORRA => IbanCountry::Andorra,
             Self::AUSTRIA => IbanCountry::Austria,
