@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BicCountry, randomBic, randomBicMultiple } from "../../pkg";
+import { BicCountry, randomBic, randomBicForCode, randomBicForCodeMultiple, randomBicMultiple } from "../../pkg";
 
 const SUPPORTED_BIC_COUNTRIES = Object.values(BicCountry).filter(
   (value): value is BicCountry => typeof value === "number",
@@ -67,22 +67,69 @@ describe("The BIC generator for BicCountries", () => {
 
 describe("The BIC generator for country codes", () => {
   it("should generate a BIC with the specified country code when called", () => {
-    // TODO: implement
+    // given
+    const countryCode = "XY";
+
+    // when
+    const bic = randomBicForCode(countryCode);
+
+    // then
+    const hasLength8Or11 = bic.length === 8 || bic.length === 11;
+    expect(hasLength8Or11, `${bic} should have length 8 or 11`).toBe(true);
+
+    const bicCountry = bic.substring(4, 6);
+    expect(bicCountry).toBe(countryCode);
   });
 
   it("should generate random values when called", () => {
-    // TODO: implement
+    // given
+    const countryCode = "AB";
+
+    // when
+    const result1 = randomBicForCode(countryCode);
+    const result2 = randomBicForCode(countryCode);
+
+    // then
+    expect(result1).not.toEqual(result2);
   });
 
   it("should generate an array of BICs with the specified country code when called", () => {
-    // TODO: implement
+    // given
+    const amount = 5;
+    const countryCode = "CD";
+
+    // when
+    const results = randomBicForCodeMultiple(countryCode, amount);
+
+    // then
+    expect(results).toHaveLength(amount);
+    results.forEach((bic) => {
+      const hasLength8Or11 = bic.length === 8 || bic.length === 11;
+      expect(hasLength8Or11, `${bic} should have length 8 or 11`).toBe(true);
+
+      const bicCountry = bic.substring(4, 6);
+      expect(bicCountry).toBe(countryCode);
+    });
   });
 
   it("should generate an array of random values when called", () => {
-    // TODO: implement
+    // given
+    const amount = 2;
+    const countryCode = "LM";
+
+    // when
+    const results = randomBicForCodeMultiple(countryCode, amount);
+
+    // then
+    expect(results).toHaveLength(amount);
+    expect(results[0]).not.toEqual(results[1]);
   });
 
-  it("should throw an error when the specified amount is non-positive", () => {
-    // TODO: implement (test 0 and -1)
+  it.each([-1, 0])("should throw an error when the specified amount is non-positive (%s)", (amount) => {
+    // given
+    const countryCode = "YZ";
+
+    // when / then
+    expect(() => randomBicForCodeMultiple(countryCode, amount)).toThrow("Amount must be greater than 0");
   });
 });
