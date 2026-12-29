@@ -18,7 +18,7 @@ fn random_bic_returns_random_bic_when_called() {
 }
 
 #[test]
-fn random_bic_returns_only_length_8_or_11_for_every_bic_country_when_called() {
+fn random_bic_returns_only_length_8_or_11_when_called() {
     for _ in 0..LOOP_COUNT_RND_TEST {
         // when
         let bic = random_bic(&BicCountry::Romania).unwrap();
@@ -60,7 +60,7 @@ fn random_bic_multiple_returns_specified_amount_when_called() {
 }
 
 #[test]
-fn random_bic_multiple_returns_only_length_8_or_11_for_every_bic_country_when_called() {
+fn random_bic_multiple_returns_only_length_8_or_11_when_called() {
     // given
     let amount = LOOP_COUNT_RND_TEST as i32;
 
@@ -105,7 +105,7 @@ fn random_bic_for_code_returns_random_bic_when_called() {
 }
 
 #[test]
-fn random_bic_for_code_returns_only_length_8_or_11_for_every_bic_country_when_called() {
+fn random_bic_for_code_returns_only_length_8_or_11_when_called() {
     for _ in 0..LOOP_COUNT_RND_TEST {
         // when
         let bic = random_bic_for_code("XY").unwrap();
@@ -161,7 +161,7 @@ fn random_bic_for_code_multiple_returns_specified_amount_when_called() {
 }
 
 #[test]
-fn random_bic_for_code_multiple_returns_only_length_8_or_11_for_every_bic_country_when_called() {
+fn random_bic_for_code_multiple_returns_only_length_8_or_11_when_called() {
     // given
     let amount = LOOP_COUNT_RND_TEST as i32;
 

@@ -14,6 +14,14 @@ describe("The IBAN generator", () => {
     expect(SUPPORTED_IBAN_COUNTRIES).toHaveLength(9);
   });
 
+  it.each([-1, 0])("should throw an error when the specified amount is non-positive (%s)", (amount) => {
+    // given
+    const ibanFn = () => randomIbanMultiple(IbanCountry.ICELAND, amount);
+
+    // when / then
+    expect(ibanFn).toThrow("Amount must be greater than 0");
+  });
+
   for (const country of SUPPORTED_IBAN_COUNTRIES) {
     it(`should generate an IBAN when the selected country is ${IbanCountry[country]}`, () => {
       // when
@@ -56,9 +64,8 @@ describe("The IBAN generator", () => {
       const result = randomIbanMultiple(country, amount);
 
       // then
+      expect(result).toHaveLength(amount);
       expect(result[0]).not.toEqual(result[1]);
     });
-
-    // TODO: test that randomIbanMultiple throws error when amount is non-positive
   }
 });
