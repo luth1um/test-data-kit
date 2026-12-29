@@ -1,7 +1,7 @@
-pub fn generate_multiple(
-    gen_fn: &fn() -> Result<String, String>,
-    amount: i32,
-) -> Result<Vec<String>, String> {
+pub fn generate_multiple<F>(gen_fn: &F, amount: i32) -> Result<Vec<String>, String>
+where
+    F: Fn() -> Result<String, String>,
+{
     if amount < 1 {
         return Err("Amount must be greater than 0".to_owned());
     }

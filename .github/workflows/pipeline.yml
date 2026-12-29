@@ -59,6 +59,9 @@ jobs:
       - name: Linting with Clippy
         run: cargo clippy --all-targets --all-features --keep-going
 
+      - name: Check Rust lib docs
+        run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
+
       - name: Set up Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce #v7.2.0
         with:

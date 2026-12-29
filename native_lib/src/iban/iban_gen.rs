@@ -5,16 +5,26 @@ use crate::util::random_util::{ALL_DIGITS, ALL_DIGITS_ALL_LETTERS, ALL_LETTERS};
 #[cfg(test)]
 use strum_macros::EnumIter;
 
+/// Represents all countries for which IBAN generation is implemented.
 #[cfg_attr(test, derive(EnumIter, Eq, Hash, PartialEq))]
 pub enum IbanCountry {
+    /// IBAN country input for Andorra.
     Andorra,
+    /// IBAN country input for Austria.
     Austria,
+    /// IBAN country input for Croatia.
     Croatia,
+    /// IBAN country input for Cyprus.
     Cyprus,
+    /// IBAN country input for Germany.
     Germany,
+    /// IBAN country input for Greece.
     Greece,
+    /// IBAN country input for Iceland.
     Iceland,
+    /// IBAN country input for Ireland.
     Ireland,
+    /// IBAN country input for Latvia.
     Latvia,
 }
 
@@ -138,8 +148,8 @@ fn random_iban_latvia() -> Result<String, String> {
 mod tests {
     use super::*;
     use crate::iban::iban_util::iban_checksum;
+    use crate::test_util::random_test_util::LOOP_COUNT_RND_TEST;
     use crate::test_util::string_test_util::assert_string_contains_only;
-    use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
     use std::collections::{HashMap, HashSet};
     use strum::IntoEnumIterator;
 

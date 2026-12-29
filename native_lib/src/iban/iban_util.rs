@@ -14,11 +14,7 @@ pub fn iban_checksum(iso_code: &str, bban: &str) -> Result<String, String> {
     // 1. Move country code and checksum placeholder "00" to the end
     // 2. Replace letters with numbers (A=10, ..., Z=35)
     // 3. Calculate 98 - (number mod 97)
-    for c in bban
-        .bytes()
-        .chain(iso_code.bytes())
-        .chain(b"00".iter().copied())
-    {
+    for c in bban.bytes().chain(iso_code.bytes()).chain(b"00".to_owned()) {
         let value = match c {
             b'0'..=b'9' => u32::from(c - b'0'),
             b'A'..=b'Z' => u32::from(c - b'A' + 10),
@@ -56,7 +52,10 @@ pub fn random_simple_iban(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
+    use crate::test_util::random_test_util::{
+        DEFAULT_MIN_UNIQUE_RATIO, LOOP_COUNT_RND_TEST, assert_random_result,
+    };
+    use crate::test_util::string_test_util::assert_string_contains_only;
     use crate::util::country_info::CountryInformation;
     use crate::util::random_util::{ALL_DIGITS, ALL_DIGITS_ALL_LETTERS, ALL_LETTERS};
 
@@ -176,9 +175,8 @@ mod tests {
             .unwrap();
 
             // then
-            for c in result.chars().skip(4).take(bank_code_len) {
-                assert!(bank_code_chars.contains(&c.to_string().as_str()));
-            }
+            let bank_code: String = result.chars().skip(4).take(bank_code_len).collect();
+            assert_string_contains_only(&bank_code, bank_code_chars);
         }
     }
 
@@ -203,13 +201,8 @@ mod tests {
             .unwrap();
 
             // then
-            for c in result
-                .chars()
-                .skip(4 + bank_code_len)
-                .take(account_number_len)
-            {
-                assert!(account_number_chars.contains(&c.to_string().as_str()));
-            }
+            let account_number: String = result.chars().skip(4 + bank_code_len).collect();
+            assert_string_contains_only(&account_number, account_number_chars);
         }
     }
 
@@ -262,5 +255,22 @@ mod tests {
         let expected_checksum = iban_checksum(iso_code, &bban).unwrap();
 
         assert_eq!(checksum, expected_checksum);
+    }
+
+    #[test]
+    fn random_simple_iban_produces_random_results_when_called() {
+        // given
+        let iban_func = || {
+            random_simple_iban(
+                CountryInformation::Croatia.iso_3166_1_alpha_2(),
+                ALL_DIGITS_ALL_LETTERS,
+                6,
+                ALL_DIGITS_ALL_LETTERS,
+                6,
+            )
+        };
+
+        // when / then
+        assert_random_result(&iban_func, DEFAULT_MIN_UNIQUE_RATIO);
     }
 }

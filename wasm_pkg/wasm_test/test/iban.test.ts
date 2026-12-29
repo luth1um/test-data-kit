@@ -23,6 +23,7 @@ describe("The IBAN generator", () => {
       expect(result.length).toBeGreaterThanOrEqual(IBAN_MIN_LENGTH);
       expect(result.length).toBeLessThanOrEqual(IBAN_MAX_LENTH);
     });
+
     it(`should generate random values when the selected country is ${IbanCountry[country]}`, () => {
       // when
       const result1 = randomIban(country);
@@ -57,5 +58,7 @@ describe("The IBAN generator", () => {
       // then
       expect(result[0]).not.toEqual(result[1]);
     });
+
+    // TODO: test that randomIbanMultiple throws error when amount is non-positive
   }
 });

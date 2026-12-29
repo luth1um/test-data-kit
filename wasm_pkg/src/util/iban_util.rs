@@ -5,9 +5,10 @@ use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen(js_name = IbanCountry)]
 #[cfg_attr(test, derive(EnumIter, Debug))]
-#[derive(PartialEq)]
+#[derive(PartialEq)] // TODO: do I really need this outside of tests?
+#[allow(non_camel_case_types)] // use UPPER_CASE as this is exported to JavaScript
+#[allow(clippy::upper_case_acronyms)] // use UPPER_CASE as this is exported to JavaScript
 pub enum JsIbanCountry {
-    // use UPPER_CASE as this is exported to JavaScript
     ANDORRA,
     AUSTRIA,
     CROATIA,

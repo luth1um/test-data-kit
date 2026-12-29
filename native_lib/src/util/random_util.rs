@@ -9,6 +9,18 @@ pub const ALL_DIGITS_ALL_LETTERS: &[&str] = &[
     "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "I",
     "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
 ];
+pub const ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS: &[&str] = &[
+    "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K",
+    "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+];
+pub const ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O: &[&str] = &[
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "I",
+    "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+];
+pub const ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_X: &[&str] = &[
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "I",
+    "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "Y", "Z",
+];
 
 pub fn push_random_chars(
     string_to_expand: &mut String,
@@ -21,7 +33,7 @@ pub fn push_random_chars(
     Ok(())
 }
 
-fn random_element<T>(elements: &[T]) -> Result<&T, String> {
+pub fn random_element<T>(elements: &[T]) -> Result<&T, String> {
     if elements.is_empty() {
         return Err("Cannot choose an element from an empty vector".to_owned());
     }
@@ -31,6 +43,24 @@ fn random_element<T>(elements: &[T]) -> Result<&T, String> {
     elements
         .get(pos)
         .ok_or_else(|| "random position is out of bounds".to_owned())
+}
+
+pub fn random_choice_with_probability(probability: f64) -> Result<bool, String> {
+    if probability < 0.0 || probability > 1.0 {
+        return Err("Probability must be between 0.0 and 1.0".to_owned());
+    }
+
+    let mut bytes = [0u8; size_of::<u64>()];
+    fill(&mut bytes).map_err(|err| err.to_string())?;
+
+    let random = u64::from_ne_bytes(bytes);
+    let normalized = (random as f64) / (u64::MAX as f64 + 1.0);
+
+    Ok(normalized < probability)
+}
+
+pub fn random_choice() -> Result<bool, String> {
+    random_choice_with_probability(0.5)
 }
 
 fn random_in_range(lower: usize, upper: usize) -> Result<usize, String> {
@@ -46,8 +76,10 @@ fn random_in_range(lower: usize, upper: usize) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_util::random_test_util::{
+        DEFAULT_MIN_UNIQUE_RATIO, LOOP_COUNT_RND_TEST, assert_random_result,
+    };
     use crate::test_util::string_test_util::assert_string_contains_only;
-    use crate::test_util::test_constants::LOOP_COUNT_RND_TEST;
     use std::collections::HashSet;
 
     #[test]
@@ -131,6 +163,104 @@ mod tests {
 
         // then
         assert_eq!(unique_elements.len(), ALL_DIGITS_ALL_LETTERS.len());
+    }
+
+    #[test]
+    fn all_digits_except_0_1_and_all_letters_contains_34_elements() {
+        assert_eq!(ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS.len(), 34);
+    }
+
+    #[test]
+    fn all_digits_except_0_1_and_all_letters_only_digits_geq_2_and_uppercase_chars_from_a_to_z() {
+        for element in ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS {
+            assert!(*element >= "2");
+            assert!(*element <= "Z");
+            assert!(*element <= "9" || *element >= "A");
+        }
+    }
+
+    #[test]
+    fn all_digits_except_0_1_and_all_letters_only_contains_unique_elements() {
+        // given
+        let mut unique_elements: HashSet<&str> =
+            HashSet::with_capacity(ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS.len());
+
+        // when
+        for element in ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS {
+            unique_elements.insert(*element);
+        }
+
+        // then
+        assert_eq!(
+            unique_elements.len(),
+            ALL_DIGITS_EXCEPT_0_1_AND_ALL_LETTERS.len()
+        );
+    }
+
+    #[test]
+    fn all_digits_and_all_letters_except_o_contains_35_elements() {
+        assert_eq!(ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O.len(), 35);
+    }
+
+    #[test]
+    fn all_digits_and_all_letters_except_o_only_digits_and_uppercase_chars_from_a_to_z_except_o() {
+        for element in ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O {
+            assert!(*element >= "0");
+            assert!(*element <= "Z");
+            assert!(*element <= "9" || *element >= "A");
+            assert_ne!(*element, "O");
+        }
+    }
+
+    #[test]
+    fn all_digits_and_all_letters_except_o_only_contains_unique_elements() {
+        // given
+        let mut unique_elements: HashSet<&str> =
+            HashSet::with_capacity(ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O.len());
+
+        // when
+        for element in ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O {
+            unique_elements.insert(*element);
+        }
+
+        // then
+        assert_eq!(
+            unique_elements.len(),
+            ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_O.len()
+        );
+    }
+
+    #[test]
+    fn all_digits_and_all_letters_except_x_contains_35_elements() {
+        assert_eq!(ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_X.len(), 35);
+    }
+
+    #[test]
+    fn all_digits_and_all_letters_except_x_only_digits_and_uppercase_chars_from_a_to_z_except_x() {
+        for element in ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_X {
+            assert!(*element >= "0");
+            assert!(*element <= "Z");
+            assert!(*element <= "9" || *element >= "A");
+            assert_ne!(*element, "X");
+        }
+    }
+
+    #[test]
+    fn all_digits_and_all_letters_except_x_only_contains_unique_elements() {
+        // given
+        let mut unique_elements: HashSet<&str> =
+            HashSet::with_capacity(ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_X.len());
+
+        // when
+        for element in ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_X {
+            unique_elements.insert(*element);
+        }
+
+        // then
+        assert_eq!(
+            unique_elements.len(),
+            ALL_DIGITS_AND_ALL_LETTERS_EXCEPT_X.len()
+        );
     }
 
     #[test]
@@ -259,6 +389,129 @@ mod tests {
     }
 
     #[test]
+    fn random_choice_with_probability_always_returns_true_when_probability_is_one() {
+        // given
+        let always_true = 1.0;
+
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let choice = random_choice_with_probability(always_true).unwrap();
+
+            // then
+            assert!(choice);
+        }
+    }
+
+    #[test]
+    fn random_choice_with_probability_always_returns_false_when_probability_is_zero() {
+        // given
+        let always_false = 0.0;
+
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // when
+            let choice = random_choice_with_probability(always_false).unwrap();
+
+            // then
+            assert!(!choice);
+        }
+    }
+
+    #[test]
+    fn random_choice_with_probability_returns_mixed_results_when_probability_is_50_50() {
+        // given
+        let probability = 0.5;
+        let mut true_count: u32 = 0;
+
+        let loop_count = LOOP_COUNT_RND_TEST;
+        let min_expected_true = (loop_count as f64 * 0.3) as u32;
+        let max_expected_true = (loop_count as f64 * 0.7) as u32;
+
+        // when
+        for _ in 0..loop_count {
+            if random_choice_with_probability(probability).unwrap() {
+                true_count += 1;
+            }
+        }
+
+        // then
+        assert!(
+            true_count >= min_expected_true,
+            "Expected at least {} true returns (got {})",
+            min_expected_true,
+            true_count
+        );
+        assert!(
+            true_count <= max_expected_true,
+            "Expected at most {} true returns (got {})",
+            max_expected_true,
+            true_count
+        );
+    }
+
+    #[test]
+    fn random_choice_with_probability_returns_err_when_probability_is_less_than_zero() {
+        // given
+        let invalid = 0.0 - f64::EPSILON;
+
+        // when
+        let result = random_choice_with_probability(invalid);
+
+        // then
+        assert!(result.is_err());
+        assert_eq!(
+            result.unwrap_err(),
+            "Probability must be between 0.0 and 1.0"
+        );
+    }
+
+    #[test]
+    fn random_choice_with_probability_returns_err_when_probability_is_greater_than_one() {
+        // given
+        let invalid = 1.0 + f64::EPSILON;
+
+        // when
+        let result = random_choice_with_probability(invalid);
+
+        // then
+        assert!(result.is_err());
+        assert_eq!(
+            result.unwrap_err(),
+            "Probability must be between 0.0 and 1.0"
+        );
+    }
+
+    #[test]
+    fn random_choice_returns_mixed_results_when_called() {
+        // given
+        let mut true_count: u32 = 0;
+
+        let loop_count = LOOP_COUNT_RND_TEST;
+        let min_expected_true = (loop_count as f64 * 0.3) as u32;
+        let max_expected_true = (loop_count as f64 * 0.7) as u32;
+
+        // when
+        for _ in 0..loop_count {
+            if random_choice().unwrap() {
+                true_count += 1;
+            }
+        }
+
+        // then
+        assert!(
+            true_count >= min_expected_true,
+            "Expected at least {} true returns (got {})",
+            min_expected_true,
+            true_count
+        );
+        assert!(
+            true_count <= max_expected_true,
+            "Expected at most {} true returns (got {})",
+            max_expected_true,
+            true_count
+        );
+    }
+
+    #[test]
     fn random_in_range_returns_at_least_lower_bound_when_called() {
         // given
         let lower: usize = 12;
@@ -295,18 +548,12 @@ mod tests {
         // given
         let lower: usize = 0;
         let upper: usize = 1_000_000_000;
-        let loop_count = LOOP_COUNT_RND_TEST;
-        let expected_min_different_results = loop_count as f32 * 0.99;
-        let mut results: HashSet<usize> = HashSet::with_capacity(loop_count);
 
-        // when
-        for _ in 0..loop_count {
-            let result = random_in_range(lower, upper);
-            results.insert(result.unwrap());
-        }
-
-        // then
-        assert!(results.len() as f32 > expected_min_different_results);
+        // when / then
+        assert_random_result(
+            &(|| random_in_range(lower, upper)),
+            DEFAULT_MIN_UNIQUE_RATIO,
+        );
     }
 
     #[test]
