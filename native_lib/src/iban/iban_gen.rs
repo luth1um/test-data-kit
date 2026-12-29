@@ -28,14 +28,66 @@ pub enum IbanCountry {
     Latvia,
 }
 
-pub fn generate_random_iban(country: &IbanCountry) -> Result<String, String> {
+/// Generates an IBAN (International Bank Account Number) for the given country code.
+///
+/// IBANs are generated such that they satisfy the official structure and contain valid checksums.
+/// Apart from that, the data is generated randomly, and any overlap with real-world data is purely
+/// coincidental.
+///
+/// # Error Results
+///
+/// Errors would only occur in case there are issues with the underlying random number generator.
+/// In these cases, we don't just panic to give users of this lib the choice of what to do in case
+/// of an error.
+///
+/// # Example
+///
+/// ```rust
+/// use test_data_kit::{random_iban, IbanCountry};
+///
+/// let iban = random_iban(&IbanCountry::Iceland).unwrap();
+/// let country_code: String = iban.chars().take(2).collect();
+///
+/// assert_eq!(iban.len(), 26);
+/// assert_eq!(country_code, "IS");
+/// ```
+pub fn random_iban(country: &IbanCountry) -> Result<String, String> {
     iban_fn_for_country(country)()
 }
 
-pub fn generate_random_iban_multiple(
-    country: &IbanCountry,
-    amount: i32,
-) -> Result<Vec<String>, String> {
+/// Generates the specified amount of random IBANs (International Bank Account Numbers) for the
+/// given country code.
+///
+/// IBANs are generated such that they satisfy the official structure and contain valid checksums.
+/// Apart from that, the data is generated randomly, and any overlap with real-world data is purely
+/// coincidental.
+///
+/// # Error Results
+///
+/// The specified amount of IBANs is expected to be positive (i.e., `amount > 0`). If this is not
+/// the case, an error result is returned.
+///
+/// Apart from that, the generator should not return errors. Additional errors would only occur in
+/// case there are any issues with the underlying random number generator. In these cases, we don't
+/// just panic to give users of this lib the choice of what to do in case of an error.
+///
+/// # Example
+///
+/// ```rust
+/// use test_data_kit::{random_iban, IbanCountry, random_iban_multiple};
+///
+/// let amount = 20;
+/// let iban_results = random_iban_multiple(&IbanCountry::Cyprus, amount).unwrap();
+///
+/// assert_eq!(iban_results.len(), amount as usize);
+///
+/// for iban in iban_results {
+///     let country_code: String = iban.chars().take(2).collect();
+///     assert_eq!(country_code, "CY");
+/// }
+/// ```
+pub fn random_iban_multiple(country: &IbanCountry, amount: i32) -> Result<Vec<String>, String> {
+    // TODO: change amount to u32 (requires non-negative check in wasm lib)
     let gen_fn = iban_fn_for_country(country);
     generate_multiple(&gen_fn, amount)
 }
@@ -161,11 +213,7 @@ mod tests {
         // when
         let mut unique_country_codes: HashSet<String> = HashSet::new();
         for country in IbanCountry::iter() {
-            let country_code: String = generate_random_iban(&country)
-                .unwrap()
-                .chars()
-                .take(2)
-                .collect();
+            let country_code: String = random_iban(&country).unwrap().chars().take(2).collect();
             unique_country_codes.insert(country_code);
         }
 
@@ -177,7 +225,7 @@ mod tests {
     fn generate_random_iban_has_correct_iban_check_digits_for_every_input_country() {
         for country in IbanCountry::iter() {
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             let iso_code: String = iban.chars().take(2).collect();
@@ -193,8 +241,8 @@ mod tests {
     fn generate_random_iban_has_random_output_for_every_input_country() {
         for country in IbanCountry::iter() {
             // when
-            let iban1 = generate_random_iban(&country).unwrap();
-            let iban2 = generate_random_iban(&country).unwrap();
+            let iban1 = random_iban(&country).unwrap();
+            let iban2 = random_iban(&country).unwrap();
 
             // then
             assert_ne!(iban1, iban2);
@@ -205,7 +253,7 @@ mod tests {
     fn generate_random_iban_has_correct_country_code_for_every_input_country() {
         for country in IbanCountry::iter() {
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_country_code(&country, &iban);
@@ -231,7 +279,7 @@ mod tests {
             let expected_length = expected_lengths.get(&country).unwrap();
 
             // when
-            let length = generate_random_iban(&country).unwrap().len();
+            let length = random_iban(&country).unwrap().len();
 
             // then
             assert_eq!(length, *expected_length);
@@ -244,7 +292,7 @@ mod tests {
         let amount = 23;
 
         // when
-        let result = generate_random_iban_multiple(&IbanCountry::Iceland, amount).unwrap();
+        let result = random_iban_multiple(&IbanCountry::Iceland, amount).unwrap();
 
         // then
         assert_eq!(result.len(), amount as usize);
@@ -254,7 +302,7 @@ mod tests {
     fn generate_random_iban_multiple_has_correct_country_code_for_every_input_country() {
         for country in IbanCountry::iter() {
             // when
-            let ibans = generate_random_iban_multiple(&country, 1).unwrap();
+            let ibans = random_iban_multiple(&country, 1).unwrap();
 
             // then
             let first_iban = ibans.first().unwrap();
@@ -269,7 +317,7 @@ mod tests {
             let country = IbanCountry::Andorra;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 8, ALL_DIGITS_ALL_LETTERS);
@@ -283,7 +331,7 @@ mod tests {
             let country = IbanCountry::Austria;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 5, ALL_DIGITS);
@@ -297,7 +345,7 @@ mod tests {
             let country = IbanCountry::Croatia;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 7, ALL_DIGITS);
@@ -311,7 +359,7 @@ mod tests {
             let country = IbanCountry::Cyprus;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 8, ALL_DIGITS_ALL_LETTERS);
@@ -325,7 +373,7 @@ mod tests {
             let country = IbanCountry::Germany;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 8, ALL_DIGITS);
@@ -339,7 +387,7 @@ mod tests {
             let country = IbanCountry::Greece;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 7, ALL_DIGITS_ALL_LETTERS);
@@ -353,7 +401,7 @@ mod tests {
             let country = IbanCountry::Iceland;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 4, ALL_DIGITS);
@@ -367,7 +415,7 @@ mod tests {
             let country = IbanCountry::Ireland;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_LETTERS, 4, ALL_DIGITS);
@@ -381,7 +429,7 @@ mod tests {
             let country = IbanCountry::Latvia;
 
             // when
-            let iban = generate_random_iban(&country).unwrap();
+            let iban = random_iban(&country).unwrap();
 
             // then
             assert_iban_matches_simple_bban_format(&iban, ALL_LETTERS, 4, ALL_DIGITS_ALL_LETTERS);
