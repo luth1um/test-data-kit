@@ -1,3 +1,4 @@
+use crate::util::wasm_number_util::map_to_unsigned;
 #[cfg(test)]
 use strum_macros::EnumIter;
 use test_data_kit::{IbanCountry, random_iban, random_iban_multiple};
@@ -47,7 +48,8 @@ pub fn random_iban_multiple_wasm(
     country: JsIbanCountry,
     #[wasm_bindgen(param_description = "the amount of IBANs that will be generated")] amount: i32,
 ) -> Result<Vec<String>, JsError> {
-    random_iban_multiple(&country.to_tdk_iban_country(), amount)
+    let u_amount = map_to_unsigned(amount).map_err(|e: String| JsError::new(&e))?;
+    random_iban_multiple(&country.to_tdk_iban_country(), u_amount)
         .map_err(|e: String| JsError::new(&e))
 }
 

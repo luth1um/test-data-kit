@@ -1,3 +1,4 @@
+use crate::util::wasm_number_util::map_to_unsigned;
 #[cfg(test)]
 use strum_macros::EnumIter;
 use test_data_kit::{
@@ -92,7 +93,9 @@ pub fn random_bic_multiple_wasm(
     #[wasm_bindgen(param_description = "the country for which the BICs will be generated")] country: JsBicCountry,
     #[wasm_bindgen(param_description = "amount of BICs that will be generated")] amount: i32,
 ) -> Result<Vec<String>, JsError> {
-    random_bic_multiple(&country.to_tdk_bic_country(), amount).map_err(|e: String| JsError::new(&e))
+    let u_amount = map_to_unsigned(amount).map_err(|e: String| JsError::new(&e))?;
+    random_bic_multiple(&country.to_tdk_bic_country(), u_amount)
+        .map_err(|e: String| JsError::new(&e))
 }
 
 /// Generates a random BIC (Business Identifier Code) for the given country code.
@@ -138,7 +141,8 @@ pub fn random_bic_for_code_multiple_wasm(
     country_code: &str,
     #[wasm_bindgen(param_description = "amount of BICs that will be generated")] amount: i32,
 ) -> Result<Vec<String>, JsError> {
-    random_bic_for_code_multiple(country_code, amount).map_err(|e: String| JsError::new(&e))
+    let u_amount = map_to_unsigned(amount).map_err(|e: String| JsError::new(&e))?;
+    random_bic_for_code_multiple(country_code, u_amount).map_err(|e: String| JsError::new(&e))
 }
 
 impl JsBicCountry {

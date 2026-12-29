@@ -12,7 +12,18 @@ describe("The BIC generator for BicCountries", () => {
     expect(SUPPORTED_BIC_COUNTRIES).toHaveLength(37);
   });
 
-  it.each([-1, 0])("should throw an error when the specified amount is non-positive (%s)", (amount) => {
+  it("should throw an error when the specified amount is negative", () => {
+    // given
+    const amount = -1;
+
+    // when / then
+    expect(() => randomBicMultiple(BicCountry.BELGIUM, amount)).toThrow("Input must be non-negative");
+  });
+
+  it("should throw an error when the specified amount is zero", () => {
+    // given
+    const amount = 0;
+
     // when / then
     expect(() => randomBicMultiple(BicCountry.BELGIUM, amount)).toThrow("Amount must be greater than 0");
   });
@@ -125,8 +136,18 @@ describe("The BIC generator for country codes", () => {
     expect(results[0]).not.toEqual(results[1]);
   });
 
-  it.each([-1, 0])("should throw an error when the specified amount is non-positive (%s)", (amount) => {
+  it("should throw an error when the specified amount is negative", () => {
     // given
+    const amount = -1;
+    const countryCode = "YZ";
+
+    // when / then
+    expect(() => randomBicForCodeMultiple(countryCode, amount)).toThrow("Input must be non-negative");
+  });
+
+  it("should throw an error when the specified amount is zero", () => {
+    // given
+    const amount = 0;
     const countryCode = "YZ";
 
     // when / then

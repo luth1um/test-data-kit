@@ -1,4 +1,4 @@
-pub fn generate_multiple<F>(gen_fn: &F, amount: i32) -> Result<Vec<String>, String>
+pub fn generate_multiple<F>(gen_fn: &F, amount: u32) -> Result<Vec<String>, String>
 where
     F: Fn() -> Result<String, String>,
 {
@@ -53,20 +53,6 @@ mod tests {
         let test_fn: fn() -> Result<String, String> = test_function;
         let expected_err_msg = "Amount must be greater than 0";
         let call_amount = 0;
-
-        // when
-        let result = generate_multiple(&test_fn, call_amount);
-
-        // then
-        assert_eq!(result, Err(expected_err_msg.to_owned()));
-    }
-
-    #[test]
-    fn generate_multiple_panics_when_amount_is_negative() {
-        // given
-        let test_fn: fn() -> Result<String, String> = test_function;
-        let expected_err_msg = "Amount must be greater than 0";
-        let call_amount = -1;
 
         // when
         let result = generate_multiple(&test_fn, call_amount);

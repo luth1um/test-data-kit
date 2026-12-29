@@ -62,7 +62,7 @@ fn random_bic_multiple_returns_specified_amount_when_called() {
 #[test]
 fn random_bic_multiple_returns_only_length_8_or_11_when_called() {
     // given
-    let amount = LOOP_COUNT_RND_TEST as i32;
+    let amount = LOOP_COUNT_RND_TEST as u32;
 
     // when
     let bics = random_bic_multiple(&BicCountry::Andorra, amount).unwrap();
@@ -163,7 +163,7 @@ fn random_bic_for_code_multiple_returns_specified_amount_when_called() {
 #[test]
 fn random_bic_for_code_multiple_returns_only_length_8_or_11_when_called() {
     // given
-    let amount = LOOP_COUNT_RND_TEST as i32;
+    let amount = LOOP_COUNT_RND_TEST as u32;
 
     // when
     let bics = random_bic_for_code_multiple("AA", amount).unwrap();

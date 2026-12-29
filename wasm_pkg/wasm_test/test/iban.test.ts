@@ -14,8 +14,18 @@ describe("The IBAN generator", () => {
     expect(SUPPORTED_IBAN_COUNTRIES).toHaveLength(9);
   });
 
-  it.each([-1, 0])("should throw an error when the specified amount is non-positive (%s)", (amount) => {
+  it("should throw an error when the specified amount is negative", () => {
     // given
+    const amount = -1;
+    const ibanFn = () => randomIbanMultiple(IbanCountry.ICELAND, amount);
+
+    // when / then
+    expect(ibanFn).toThrow("Input must be non-negative");
+  });
+
+  it("should throw an error when the specified amount is zero", () => {
+    // given
+    const amount = 0;
     const ibanFn = () => randomIbanMultiple(IbanCountry.ICELAND, amount);
 
     // when / then

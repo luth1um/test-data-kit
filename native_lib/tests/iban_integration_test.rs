@@ -58,7 +58,7 @@ fn random_iban_multiple_returns_random_iban_when_called() {
 #[test]
 fn random_iban_multiple_returns_str_with_expected_length_when_called() {
     // when
-    let ibans = random_iban_multiple(&IbanCountry::Germany, LOOP_COUNT_RND_TEST as i32).unwrap();
+    let ibans = random_iban_multiple(&IbanCountry::Germany, LOOP_COUNT_RND_TEST as u32).unwrap();
 
     // then
     assert!(!ibans.is_empty());

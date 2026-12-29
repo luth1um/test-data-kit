@@ -86,8 +86,7 @@ pub fn random_iban(country: &IbanCountry) -> Result<String, String> {
 ///     assert_eq!(country_code, "CY");
 /// }
 /// ```
-pub fn random_iban_multiple(country: &IbanCountry, amount: i32) -> Result<Vec<String>, String> {
-    // TODO: change amount to u32 (requires non-negative check in wasm lib)
+pub fn random_iban_multiple(country: &IbanCountry, amount: u32) -> Result<Vec<String>, String> {
     let gen_fn = iban_fn_for_country(country);
     generate_multiple(&gen_fn, amount)
 }

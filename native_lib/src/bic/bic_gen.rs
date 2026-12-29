@@ -150,8 +150,7 @@ pub fn random_bic(country: &BicCountry) -> Result<String, String> {
 ///     assert_eq!(country_code, "FR");
 /// }
 /// ```
-pub fn random_bic_multiple(country: &BicCountry, amount: i32) -> Result<Vec<String>, String> {
-    // TODO: change amount to u32 (requires non-negative check in wasm lib)
+pub fn random_bic_multiple(country: &BicCountry, amount: u32) -> Result<Vec<String>, String> {
     let country_code = code_for_bic_country(country);
     random_bic_for_code_multiple(country_code, amount)
 }
@@ -246,9 +245,8 @@ pub fn random_bic_for_code(country_code: &str) -> Result<String, String> {
 /// ```
 pub fn random_bic_for_code_multiple(
     country_code: &str,
-    amount: i32,
+    amount: u32,
 ) -> Result<Vec<String>, String> {
-    // TODO: change amount to u32 (requires non-negative check in wasm lib)
     validate_bic_country_code(country_code)?;
     let gen_fn = || random_bic_for_code(country_code);
     generate_multiple(&gen_fn, amount)
@@ -473,7 +471,7 @@ mod tests {
     #[test]
     fn random_bic_multiple_has_random_output_when_called() {
         // when
-        let bics = random_bic_multiple(&BicCountry::Bulgaria, LOOP_COUNT_RND_TEST as i32).unwrap();
+        let bics = random_bic_multiple(&BicCountry::Bulgaria, LOOP_COUNT_RND_TEST as u32).unwrap();
 
         // then
         assert_random_content(&bics, DEFAULT_MIN_UNIQUE_RATIO);
@@ -482,7 +480,7 @@ mod tests {
     #[test]
     fn random_bic_multiple_sometimes_returns_length_8_when_called() {
         // when / then
-        let has_length_8 = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as i32)
+        let has_length_8 = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as u32)
             .unwrap()
             .iter()
             .any(|bic| bic.len() == 8);
@@ -493,7 +491,7 @@ mod tests {
     #[test]
     fn random_bic_multiple_sometimes_returns_length_11_when_called() {
         // when / then
-        let has_length_11 = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as i32)
+        let has_length_11 = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as u32)
             .unwrap()
             .iter()
             .any(|bic| bic.len() == 11);
@@ -505,7 +503,7 @@ mod tests {
     fn random_bic_multiple_starts_with_a_bank_code_when_called() {
         // when
         let bank_codes: Vec<String> =
-            random_bic_multiple(&BicCountry::Luxembourg, LOOP_COUNT_RND_TEST as i32)
+            random_bic_multiple(&BicCountry::Luxembourg, LOOP_COUNT_RND_TEST as u32)
                 .unwrap()
                 .iter()
                 .map(|bic| bic.chars().take(4).collect())
@@ -520,7 +518,7 @@ mod tests {
     #[test]
     fn random_bic_multiple_contains_location_code_when_called() {
         // when
-        let bics = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as i32).unwrap();
+        let bics = random_bic_multiple(&BicCountry::Belgium, LOOP_COUNT_RND_TEST as u32).unwrap();
 
         // then
         for bic in bics {
@@ -536,7 +534,7 @@ mod tests {
     fn random_bic_multiple_ends_with_optional_branch_code_when_called() {
         // when
         let branch_codes: Vec<String> =
-            random_bic_multiple(&BicCountry::Malta, LOOP_COUNT_RND_TEST as i32)
+            random_bic_multiple(&BicCountry::Malta, LOOP_COUNT_RND_TEST as u32)
                 .unwrap()
                 .iter()
                 .filter(|bic| bic.len() == 11)
@@ -625,7 +623,7 @@ mod tests {
     #[test]
     fn random_bic_for_code_multiple_has_random_output_when_called() {
         // when
-        let bics = random_bic_for_code_multiple("MN", LOOP_COUNT_RND_TEST as i32).unwrap();
+        let bics = random_bic_for_code_multiple("MN", LOOP_COUNT_RND_TEST as u32).unwrap();
 
         // then
         assert_random_content(&bics, DEFAULT_MIN_UNIQUE_RATIO);
@@ -634,7 +632,7 @@ mod tests {
     #[test]
     fn random_bic_for_code_multiple_sometimes_returns_length_8_when_called() {
         // when / then
-        let has_length_8 = random_bic_for_code_multiple("OP", LOOP_COUNT_RND_TEST as i32)
+        let has_length_8 = random_bic_for_code_multiple("OP", LOOP_COUNT_RND_TEST as u32)
             .unwrap()
             .iter()
             .any(|bic| bic.len() == 8);
@@ -645,7 +643,7 @@ mod tests {
     #[test]
     fn random_bic_for_code_multiple_sometimes_returns_length_11_when_called() {
         // when / then
-        let has_length_11 = random_bic_for_code_multiple("QR", LOOP_COUNT_RND_TEST as i32)
+        let has_length_11 = random_bic_for_code_multiple("QR", LOOP_COUNT_RND_TEST as u32)
             .unwrap()
             .iter()
             .any(|bic| bic.len() == 11);
@@ -657,7 +655,7 @@ mod tests {
     fn random_bic_for_code_multiple_starts_with_a_bank_code_when_called() {
         // when
         let bank_codes: Vec<String> =
-            random_bic_for_code_multiple("ST", LOOP_COUNT_RND_TEST as i32)
+            random_bic_for_code_multiple("ST", LOOP_COUNT_RND_TEST as u32)
                 .unwrap()
                 .iter()
                 .map(|bic| bic.chars().take(4).collect())
@@ -672,7 +670,7 @@ mod tests {
     #[test]
     fn random_bic_for_code_multiple_contains_location_code_when_called() {
         // when
-        random_bic_for_code_multiple("UV", LOOP_COUNT_RND_TEST as i32)
+        random_bic_for_code_multiple("UV", LOOP_COUNT_RND_TEST as u32)
             .unwrap()
             .iter()
             .for_each(|bic| {
@@ -689,7 +687,7 @@ mod tests {
     fn random_bic_for_code_multiple_ends_with_optional_branch_code_when_called() {
         // when
         let branch_codes: Vec<String> =
-            random_bic_for_code_multiple("WX", LOOP_COUNT_RND_TEST as i32)
+            random_bic_for_code_multiple("WX", LOOP_COUNT_RND_TEST as u32)
                 .unwrap()
                 .iter()
                 .filter(|bic| bic.len() == 11)
