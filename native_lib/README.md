@@ -45,3 +45,4 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 ## Links
 
 - [Source code on GitHub](https://github.com/luth1um/test-data-kit)
+- [wasm package on npmjs.com](https://www.npmjs.com/package/test-data-kit)
