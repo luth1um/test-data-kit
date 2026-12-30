@@ -19,6 +19,14 @@ For details and examples for each of these functions, check the docs of the spec
 | `random_iban`                  | Generates a random IBAN for the specified country                |
 | `random_iban_multiple`         | Generates a vector of random IBANs for the specified country     |
 
+## Features
+
+This library includes the optional feature `wasm_js`.
+Currently, this feature is only used to activate `wasm_js` of the [`getrandom`](https://crates.io/crates/getrandom) dependency.
+This activates support of [WASI](https://github.com/WebAssembly/WASI) and [Emscripten](https://emscripten.org) targets.
+You should only activate this feature if you have these targets.
+Otherwise, you might break non-web WASM builds or get a bloated `Cargo.lock`.
+
 ## License
 
 Licensed under either of
