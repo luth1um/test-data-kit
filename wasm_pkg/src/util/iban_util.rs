@@ -19,6 +19,14 @@ pub enum JsIbanCountry {
     ICELAND,
     IRELAND,
     LATVIA,
+    LIECHTENSTEIN,
+    LITHUANIA,
+    LUXEMBOURG,
+    MOLDOVA,
+    ROMANIA,
+    RUSSIA,
+    SWITZERLAND,
+    VATICAN_CITY,
 }
 
 /// Generates a random IBAN satisfying checksum constraints for the specified country.
@@ -65,6 +73,14 @@ impl JsIbanCountry {
             Self::ICELAND => IbanCountry::Iceland,
             Self::IRELAND => IbanCountry::Ireland,
             Self::LATVIA => IbanCountry::Latvia,
+            Self::LIECHTENSTEIN => IbanCountry::Liechtenstein,
+            Self::LITHUANIA => IbanCountry::Lithuania,
+            Self::LUXEMBOURG => IbanCountry::Luxembourg,
+            Self::MOLDOVA => IbanCountry::Moldova,
+            Self::ROMANIA => IbanCountry::Romania,
+            Self::RUSSIA => IbanCountry::Russia,
+            Self::SWITZERLAND => IbanCountry::Switzerland,
+            Self::VATICAN_CITY => IbanCountry::VaticanCity,
         }
     }
 }
@@ -83,6 +99,14 @@ fn tdk_iban_to_js_iban(country: &IbanCountry) -> JsIbanCountry {
         IbanCountry::Iceland => JsIbanCountry::ICELAND,
         IbanCountry::Ireland => JsIbanCountry::IRELAND,
         IbanCountry::Latvia => JsIbanCountry::LATVIA,
+        IbanCountry::Liechtenstein => JsIbanCountry::LIECHTENSTEIN,
+        IbanCountry::Lithuania => JsIbanCountry::LITHUANIA,
+        IbanCountry::Luxembourg => JsIbanCountry::LUXEMBOURG,
+        IbanCountry::Moldova => JsIbanCountry::MOLDOVA,
+        IbanCountry::Romania => JsIbanCountry::ROMANIA,
+        IbanCountry::Russia => JsIbanCountry::RUSSIA,
+        IbanCountry::Switzerland => JsIbanCountry::SWITZERLAND,
+        IbanCountry::VaticanCity => JsIbanCountry::VATICAN_CITY,
     }
 }
 

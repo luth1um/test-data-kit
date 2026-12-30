@@ -26,6 +26,22 @@ pub enum IbanCountry {
     Ireland,
     /// IBAN country input for Latvia.
     Latvia,
+    /// IBAN country input for Liechtenstein.
+    Liechtenstein,
+    /// IBAN country input for Lithuania.
+    Lithuania,
+    /// IBAN country input for Luxembourg.
+    Luxembourg,
+    /// IBAN country input for Moldova.
+    Moldova,
+    /// IBAN country input for Romania.
+    Romania,
+    /// IBAN country input for Russia.
+    Russia,
+    /// IBAN country input for Switzerland.
+    Switzerland,
+    /// IBAN country input for Vatican City.
+    VaticanCity,
 }
 
 /// Generates an IBAN (International Bank Account Number) for the given country code.
@@ -102,6 +118,14 @@ fn iban_fn_for_country(country: &IbanCountry) -> fn() -> Result<String, String> 
         IbanCountry::Iceland => random_iban_iceland,
         IbanCountry::Ireland => random_iban_ireland,
         IbanCountry::Latvia => random_iban_latvia,
+        IbanCountry::Liechtenstein => random_iban_liechtenstein,
+        IbanCountry::Lithuania => random_iban_lithuania,
+        IbanCountry::Luxembourg => random_iban_luxembourg,
+        IbanCountry::Moldova => random_iban_moldova,
+        IbanCountry::Romania => random_iban_romania,
+        IbanCountry::Russia => random_iban_russia,
+        IbanCountry::Switzerland => random_iban_switzerland,
+        IbanCountry::VaticanCity => random_iban_vatican_city,
     }
 }
 
@@ -195,6 +219,86 @@ fn random_iban_latvia() -> Result<String, String> {
     )
 }
 
+fn random_iban_liechtenstein() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::Liechtenstein.iso_3166_1_alpha_2(),
+        ALL_DIGITS,
+        5,
+        ALL_DIGITS_ALL_LETTERS,
+        12,
+    )
+}
+
+fn random_iban_lithuania() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::Lithuania.iso_3166_1_alpha_2(),
+        ALL_DIGITS,
+        5,
+        ALL_DIGITS,
+        11,
+    )
+}
+
+fn random_iban_luxembourg() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::Luxembourg.iso_3166_1_alpha_2(),
+        ALL_DIGITS,
+        3,
+        ALL_DIGITS_ALL_LETTERS,
+        13,
+    )
+}
+
+fn random_iban_moldova() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::Moldova.iso_3166_1_alpha_2(),
+        ALL_DIGITS_ALL_LETTERS,
+        2,
+        ALL_DIGITS_ALL_LETTERS,
+        18,
+    )
+}
+
+fn random_iban_romania() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::Romania.iso_3166_1_alpha_2(),
+        ALL_LETTERS,
+        4,
+        ALL_DIGITS_ALL_LETTERS,
+        16,
+    )
+}
+
+fn random_iban_russia() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::Russia.iso_3166_1_alpha_2(),
+        ALL_DIGITS,
+        14,
+        ALL_DIGITS_ALL_LETTERS,
+        15,
+    )
+}
+
+fn random_iban_switzerland() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::Switzerland.iso_3166_1_alpha_2(),
+        ALL_DIGITS,
+        5,
+        ALL_DIGITS_ALL_LETTERS,
+        12,
+    )
+}
+
+fn random_iban_vatican_city() -> Result<String, String> {
+    random_simple_iban(
+        CountryInformation::VaticanCity.iso_3166_1_alpha_2(),
+        ALL_DIGITS,
+        3,
+        ALL_DIGITS,
+        15,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -272,6 +376,14 @@ mod tests {
             (IbanCountry::Iceland, 26),
             (IbanCountry::Ireland, 22),
             (IbanCountry::Latvia, 21),
+            (IbanCountry::Liechtenstein, 21),
+            (IbanCountry::Lithuania, 20),
+            (IbanCountry::Luxembourg, 20),
+            (IbanCountry::Moldova, 24),
+            (IbanCountry::Romania, 24),
+            (IbanCountry::Russia, 33),
+            (IbanCountry::Switzerland, 21),
+            (IbanCountry::VaticanCity, 22),
         ]);
 
         for country in IbanCountry::iter() {
@@ -435,6 +547,123 @@ mod tests {
         }
     }
 
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_liechtenstein() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::Liechtenstein;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 5, ALL_DIGITS_ALL_LETTERS);
+        }
+    }
+
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_lithuania() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::Lithuania;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 5, ALL_DIGITS);
+        }
+    }
+
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_luxembourg() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::Luxembourg;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 3, ALL_DIGITS_ALL_LETTERS);
+        }
+    }
+
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_moldova() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::Moldova;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(
+                &iban,
+                ALL_DIGITS_ALL_LETTERS,
+                2,
+                ALL_DIGITS_ALL_LETTERS,
+            );
+        }
+    }
+
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_romania() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::Romania;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(&iban, ALL_LETTERS, 4, ALL_DIGITS_ALL_LETTERS);
+        }
+    }
+
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_russia() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::Russia;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 14, ALL_DIGITS_ALL_LETTERS);
+        }
+    }
+
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_switzerland() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::Switzerland;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 5, ALL_DIGITS_ALL_LETTERS);
+        }
+    }
+
+    #[test]
+    fn generate_random_iban_matches_the_bban_format_when_country_is_vatican_city() {
+        for _ in 0..LOOP_COUNT_RND_TEST {
+            // given
+            let country = IbanCountry::VaticanCity;
+
+            // when
+            let iban = random_iban(&country).unwrap();
+
+            // then
+            assert_iban_matches_simple_bban_format(&iban, ALL_DIGITS, 3, ALL_DIGITS);
+        }
+    }
+
     fn assert_iban_country_code(country: &IbanCountry, iban: &str) {
         // given
         let expected_country_codes = HashMap::from([
@@ -447,6 +676,14 @@ mod tests {
             (IbanCountry::Iceland, "IS"),
             (IbanCountry::Ireland, "IE"),
             (IbanCountry::Latvia, "LV"),
+            (IbanCountry::Liechtenstein, "LI"),
+            (IbanCountry::Lithuania, "LT"),
+            (IbanCountry::Luxembourg, "LU"),
+            (IbanCountry::Moldova, "LD"),
+            (IbanCountry::Romania, "LO"),
+            (IbanCountry::Russia, "LU"),
+            (IbanCountry::Switzerland, "CH"),
+            (IbanCountry::VaticanCity, "VA"),
         ]);
         let expected_country_code = expected_country_codes.get(country).unwrap();
 
