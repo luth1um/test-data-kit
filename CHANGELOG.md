@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [0.4.1](https://github.com/luth1um/test-data-kit/compare/v0.4.0...v0.4.1) - 2026-12-30
+
+### Other
+
+- This is the first release where a Rust library is published in addition to the wasm module.
+
 ## [0.4.0](https://github.com/luth1um/test-data-kit/compare/v0.3.1...v0.4.0) - 2026-12-30
 
 ### Added
@@ -51,3 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Introduced IBAN generators for Germany and Iceland.
+
+### Other
+
+- Currently, this library is only published as wasm module.
