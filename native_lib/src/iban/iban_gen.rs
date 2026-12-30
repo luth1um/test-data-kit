@@ -679,9 +679,9 @@ mod tests {
             (IbanCountry::Liechtenstein, "LI"),
             (IbanCountry::Lithuania, "LT"),
             (IbanCountry::Luxembourg, "LU"),
-            (IbanCountry::Moldova, "LD"),
-            (IbanCountry::Romania, "LO"),
-            (IbanCountry::Russia, "LU"),
+            (IbanCountry::Moldova, "MD"),
+            (IbanCountry::Romania, "RO"),
+            (IbanCountry::Russia, "RU"),
             (IbanCountry::Switzerland, "CH"),
             (IbanCountry::VaticanCity, "VA"),
         ]);
