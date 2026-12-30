@@ -169,8 +169,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce #v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: "npm"
-          cache-dependency-path: "${{ env.WASM_TEST_FOLDER }}/package-lock.json"
+          package-manager-cache: false
 
       - name: Download build artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 #v8.0.2
@@ -233,21 +232,6 @@ jobs:
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable # "stable" sets up the latest stable Rust version
-
-      - name: Get Rust version
-        id: rust-version
-        run: echo "version=$(rustc --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Cargo registry
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
-        with:
-          path: |
-            ~/.cargo/bin/
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            target/
-          key: ${{ runner.os }}-cargo-${{ steps.rust-version.outputs.version}}-publish-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Dry run for crates.io publish
         run: cargo publish --dry-run
