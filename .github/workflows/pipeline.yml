@@ -155,10 +155,11 @@ jobs:
           npm test
 
   # Build and test rlib for different release channels
-  rlib-build-and-test-latest:
+  rlib-build-test-latest:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release' || github.event_name == 'pull_request'
     strategy:
+      fail-fast: false
       matrix:
         toolchain: [stable, beta, nightly]
     steps:
@@ -194,7 +195,7 @@ jobs:
       - static-analysis
       - build-wasm
       - wasm-test
-      - rlib-build-and-test-latest
+      - rlib-build-test-latest
     runs-on: ubuntu-latest
     permissions:
       id-token: write
