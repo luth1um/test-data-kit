@@ -5,7 +5,7 @@ This library contains generators for test data requiring checksums and/or specif
 The generated data satisfies properties that can be validated offline (like checksums, length, format, etc.).
 Apart from that, the data is generated randomly, such that overlaps with real-world data are purely coincidental.
 
-There changelog is available [here](../CHANGELOG.md).
+The changelog is available [here](../CHANGELOG.md).
 
 ## Available Functions
 
