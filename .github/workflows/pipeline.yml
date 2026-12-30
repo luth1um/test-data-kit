@@ -108,6 +108,7 @@ jobs:
           cd "${{ env.WASM_FOLDER }}"
           wasm-pack build --target web --release
           npm pkg set name=test-data-kit --prefix pkg
+          npm pkg fix --prefix pkg
           cp ../LICENSE-APACHE ../LICENSE-MIT "${{ env.WASM_BUILD_ARTIFACT_SUBFOLDER }}"
 
       - name: Upload build artifact
