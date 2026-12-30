@@ -3,6 +3,7 @@ name = "test-data-kit"
 version.workspace = true
 authors.workspace = true
 description.workspace = true
+keywords.workspace = true
 license.workspace = true
 repository.workspace = true
 edition.workspace = true

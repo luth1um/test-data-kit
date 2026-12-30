@@ -6,6 +6,7 @@ resolver = "3"
 version = "0.4.0"
 authors = ["luth1um"]
 description = "A generator for test data requiring checksums and specific formats."
+keywords = ["test-data", "generator", "checksum", "IBAN", "BIC"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/luth1um/test-data-kit"
 edition = "2024"
